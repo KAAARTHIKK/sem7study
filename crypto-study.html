@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cryptography & Network Security — Units 1 & 2 Study Deck</title>
+<style>
+  :root{
+    color-scheme:light;
+    --ink:#1a1c20;
+    --ink-soft:#3d424b;
+    --paper:#f5f2ec;
+    --paper-2:#fbf9f5;
+    --card:#ffffff;
+    --line:#d9d3c7;
+    --line-strong:#b8b0a0;
+    --accent:#274060;      /* deep indigo-slate */
+    --accent-2:#5a7d9a;    /* muted steel blue */
+    --gold:#a06a2c;        /* aged brass, for formulas */
+    --gold-bg:#fdf6e9;
+    --green:#2f6b4f;
+    --red:#8a3a3a;
+    --tag3:#4a6b8a;
+    --tag6:#5a7d5a;
+    --tag10:#8a5a2a;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-size:17px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{display:flex;max-width:1400px;margin:0 auto;}
+
+  /* ---- SIDEBAR ---- */
+  nav.side{
+    position:sticky;top:0;align-self:flex-start;
+    height:100vh;width:290px;flex-shrink:0;
+    overflow-y:auto;padding:26px 18px 60px 26px;
+    background:var(--paper-2);border-right:1px solid var(--line);
+  }
+  nav.side h1{
+    font-size:15px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 4px;font-weight:700;
+  }
+  nav.side .sub{font-size:12.5px;color:var(--ink-soft);margin-bottom:20px;font-style:italic;}
+  nav.side .navgroup{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:18px 0 6px;}
+  nav.side a{
+    display:block;color:var(--ink-soft);text-decoration:none;
+    font-size:13.5px;font-family:system-ui,sans-serif;
+    padding:3px 8px;border-radius:5px;border-left:2px solid transparent;
+    line-height:1.35;
+  }
+  nav.side a:hover{background:#eee7d8;color:var(--accent);border-left-color:var(--accent-2);}
+  .progresswrap{margin:14px 0 8px;font-family:system-ui,sans-serif;}
+  .progressbar{height:7px;background:var(--line);border-radius:4px;overflow:hidden;}
+  .progressbar > i{display:block;height:100%;width:0;background:var(--green);transition:width .3s;}
+  .progresswrap span{font-size:12px;color:var(--ink-soft);}
+
+  /* ---- MAIN ---- */
+  main{flex:1;padding:40px 52px 120px;min-width:0;}
+  header.top{border-bottom:2.5px solid var(--accent);padding-bottom:20px;margin-bottom:8px;}
+  header.top .kick{font-family:system-ui,sans-serif;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;}
+  header.top h2{font-size:34px;line-height:1.15;margin:8px 0 6px;letter-spacing:-.01em;}
+  header.top p{margin:0;color:var(--ink-soft);font-size:15.5px;font-family:system-ui,sans-serif;}
+  .examstrip{
+    display:flex;gap:0;flex-wrap:wrap;margin:22px 0 10px;
+    border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;
+    font-family:system-ui,sans-serif;
+  }
+  .examstrip div{flex:1;min-width:120px;padding:10px 14px;border-right:1px solid var(--line);background:var(--paper-2);}
+  .examstrip div:last-child{border-right:none;}
+  .examstrip b{display:block;font-size:20px;color:var(--accent);}
+  .examstrip small{font-size:11.5px;color:var(--ink-soft);letter-spacing:.04em;text-transform:uppercase;}
+
+  /* ---- SECTION / TOPIC CARDS ---- */
+  section.unit{margin-top:46px;}
+  .unithead{
+    font-family:system-ui,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    color:#fff;background:var(--accent);display:inline-block;padding:6px 16px;border-radius:6px;font-weight:700;
+  }
+  article.topic{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    margin:20px 0;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.03);
+  }
+  .topichead{
+    display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;
+    user-select:none;border-left:4px solid var(--accent-2);
+  }
+  .topichead:hover{background:var(--paper-2);}
+  .topichead .num{
+    font-family:var(--mono);font-size:13px;color:#fff;background:var(--accent-2);
+    min-width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;flex-shrink:0;
+  }
+  .topichead h3{margin:0;font-size:20px;flex:1;letter-spacing:-.01em;}
+  .topichead .chev{font-family:system-ui,sans-serif;color:var(--accent-2);font-size:13px;transition:transform .2s;}
+  article.topic.open .chev{transform:rotate(90deg);}
+  .topichead input[type=checkbox]{width:18px;height:18px;accent-color:var(--green);cursor:pointer;flex-shrink:0;}
+
+  .topicbody{display:none;padding:4px 24px 26px;border-top:1px solid var(--line);}
+  article.topic.open .topicbody{display:block;}
+
+  /* subsection accordions */
+  .sub{border:1px solid var(--line);border-radius:8px;margin:14px 0;overflow:hidden;}
+  .subhead{
+    font-family:system-ui,sans-serif;font-weight:600;font-size:13.5px;letter-spacing:.03em;
+    padding:10px 15px;user-select:select;display:flex;align-items:center;gap:9px;
+    background:var(--paper-2);color:var(--accent);
+  }
+  .subhead .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-2);flex-shrink:0;}
+  .subhead.exp .dot{background:var(--accent);}
+  .subhead.form .dot{background:var(--gold);}
+  .subhead.ex .dot{background:var(--green);}
+  .subhead.bloom .dot{background:var(--red);}
+  .subbody{display:block;padding:14px 18px 6px;}
+  .subhead .mini{margin-left:auto;font-size:11px;color:var(--ink-soft);font-weight:400;}
+
+  p{margin:10px 0;}
+  ul,ol{margin:10px 0 10px 4px;padding-left:22px;}
+  li{margin:5px 0;}
+  b,strong{color:var(--ink);}
+  .lead{font-size:17.5px;}
+
+  /* ---- FORMULA CALLOUT (enlarged + highlighted) ---- */
+  .formula{
+    background:var(--gold-bg);
+    border:1.5px solid #e6cfa0;
+    border-left:5px solid var(--gold);
+    border-radius:8px;
+    padding:16px 20px;margin:16px 0;
+    font-size:22px;              /* ENLARGED */
+    line-height:1.5;
+    color:#5c3d12;
+    font-family:"Cambria Math","Times New Roman",Georgia,serif;
+    text-align:center;
+    overflow-x:auto;
+  }
+  .formula.lg{font-size:26px;}
+  .formula .lbl{
+    display:block;font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:700;
+  }
+  .formula code{font-family:inherit;background:none;}
+
+  /* ---- DEFINITION CALLOUT ---- */
+  .def{
+    background:#eef2f6;border:1px solid #cdd9e5;border-left:5px solid var(--accent);
+    border-radius:8px;padding:14px 18px;margin:16px 0;font-size:17px;
+  }
+  .def .lbl{display:block;font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:5px;}
+
+  /* ---- KEY POINT / WARNING ---- */
+  .keypt{background:#f0f5f0;border-left:5px solid var(--green);border-radius:6px;padding:12px 16px;margin:14px 0;font-size:16px;}
+  .keypt .lbl{font-family:system-ui,sans-serif;font-weight:700;color:var(--green);font-size:12px;letter-spacing:.1em;text-transform:uppercase;}
+  .warn{background:#f8efec;border-left:5px solid var(--red);border-radius:6px;padding:12px 16px;margin:14px 0;font-size:16px;}
+  .warn .lbl{font-family:system-ui,sans-serif;font-weight:700;color:var(--red);font-size:12px;letter-spacing:.1em;text-transform:uppercase;}
+
+  /* ---- WORKED EXAMPLE STEP ---- */
+  .example{background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:6px 18px 14px;margin:14px 0;}
+  .example .extitle{font-family:system-ui,sans-serif;font-weight:700;color:var(--green);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:12px 0 4px;}
+  .step{margin:12px 0;padding-left:14px;border-left:2px solid var(--line-strong);}
+  .step .st{font-family:system-ui,sans-serif;font-weight:600;font-size:13.5px;color:var(--accent);}
+
+  code,.mono{font-family:var(--mono);font-size:14px;background:#efece5;padding:1px 5px;border-radius:4px;}
+  pre{background:#1e2228;color:#e8e6e0;padding:14px 16px;border-radius:8px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.5;margin:12px 0;}
+  pre .c{color:#8fb4d4;}
+
+  table.g{border-collapse:collapse;width:100%;margin:14px 0;font-family:system-ui,sans-serif;font-size:14px;}
+  table.g th,table.g td{border:1px solid var(--line-strong);padding:7px 10px;text-align:left;}
+  table.g th{background:var(--accent);color:#fff;font-weight:600;}
+  table.g tr:nth-child(even) td{background:var(--paper-2);}
+  table.sbox{border-collapse:collapse;margin:12px 0;font-family:var(--mono);font-size:14px;}
+  table.sbox td,table.sbox th{border:1px solid var(--line-strong);padding:6px 12px;text-align:center;}
+  table.sbox th{background:var(--accent-2);color:#fff;}
+
+  /* ---- BLOOM QUESTIONS ---- */
+  .q{border:1px solid var(--line);border-radius:7px;padding:12px 15px;margin:11px 0;background:var(--paper-2);}
+  .q .qtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px;}
+  .bloom{font-family:system-ui,sans-serif;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;padding:2px 8px;border-radius:20px;color:#fff;}
+  .b-rem{background:#6b7280;} .b-und{background:#5a7d9a;} .b-app{background:#2f6b4f;}
+  .b-ana{background:#8a5a2a;} .b-eva{background:#7a4a6a;} .b-cre{background:#274060;}
+  .mk{font-family:var(--mono);font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:5px;color:#fff;}
+  .mk3{background:var(--tag3);} .mk6{background:var(--tag6);} .mk10{background:var(--tag10);}
+  .q .qtext{font-size:15.5px;font-family:system-ui,sans-serif;color:var(--ink);}
+  .q .hint{font-size:13px;color:var(--ink-soft);font-family:system-ui,sans-serif;margin-top:5px;font-style:italic;}
+
+  .backtop{position:fixed;bottom:22px;right:22px;background:var(--accent);color:#fff;border:none;width:44px;height:44px;border-radius:50%;font-size:18px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.25);font-family:system-ui;}
+
+  /* ---- CHEATSHEET ---- */
+  #cheatsheet{margin-top:60px;border:2px solid var(--gold);border-radius:12px;overflow:hidden;}
+  #cheatsheet .cshead{background:var(--gold);color:#fff;padding:16px 24px;}
+  #cheatsheet .cshead h2{margin:0;font-size:26px;}
+  #cheatsheet .cshead p{margin:4px 0 0;color:#fdf0dc;font-family:system-ui,sans-serif;font-size:13.5px;}
+  #cheatsheet .csbody{padding:22px 24px;background:var(--gold-bg);}
+  .cscard{background:#fff;border:1px solid #e6cfa0;border-radius:8px;padding:12px 16px;margin:12px 0;}
+  .cscard h4{margin:0 0 6px;font-size:16.5px;color:var(--gold);font-family:system-ui,sans-serif;letter-spacing:.02em;}
+  .cscard .cf{font-family:"Cambria Math","Times New Roman",Georgia,serif;font-size:19px;color:#5c3d12;margin:5px 0;}
+  .csgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+  @media(max-width:960px){
+    nav.side{display:none;}
+    main{padding:26px 20px 90px;}
+    .csgrid{grid-template-columns:1fr;}
+    .formula{font-size:19px;} .formula.lg{font-size:21px;}
+  }
+  .printnote{font-family:system-ui,sans-serif;font-size:12.5px;color:var(--ink-soft);margin-top:6px;}
+  @media print{
+    nav.side,.backtop{display:none;}
+    .topicbody,.subbody{display:block !important;}
+    article.topic,.sub{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- SIDEBAR -->
+<nav class="side">
+  <h1>Crypto & Network Security</h1>
+  <div class="sub">Units 1 & 2 · Mid-Sem Deck</div>
+
+  <div class="progresswrap">
+    <div class="progressbar"><i id="pbar"></i></div>
+    <span id="ptext">0 / 25 revised</span>
+  </div>
+
+  <div class="navgroup">Sub-Unit 1</div>
+  <a href="#t1">1 · OSI Security Architecture</a>
+  <a href="#t2">2 · Security Attacks</a>
+  <a href="#t3">3 · Security Services</a>
+  <a href="#t4">4 · Security Mechanisms</a>
+  <a href="#t5">5 · Model for Network Security</a>
+  <a href="#t6">6 · Fermat's Theorem</a>
+  <a href="#t7">7 · Euler's Theorem & Totient</a>
+  <a href="#t8">8 · Euclidean Algorithm</a>
+  <a href="#t9">9 · Caesar Cipher</a>
+  <a href="#t10">10 · Monoalphabetic Cipher</a>
+  <a href="#t11">11 · Playfair Cipher</a>
+  <a href="#t12">12 · Hill Cipher</a>
+  <a href="#t13">13 · Vigenère Cipher</a>
+  <a href="#t14">14 · Vernam Cipher</a>
+  <a href="#t15">15 · One-Time Pad</a>
+  <a href="#t16">16 · Rail Fence / Transposition</a>
+  <a href="#t17">17 · Book Cipher</a>
+
+  <div class="navgroup">Sub-Unit 2</div>
+  <a href="#t18">18 · Block vs Stream Ciphers</a>
+  <a href="#t19">19 · Random Bit Generation</a>
+  <a href="#t20">20 · Pseudorandom Number Gen</a>
+  <a href="#t21">21 · PRNGs</a>
+  <a href="#t22">22 · Linear Congruential Gen</a>
+  <a href="#t23">23 · Block Cipher Modes</a>
+  <a href="#t24">24 · DES</a>
+  <a href="#t25">25 · S-DES (worked)</a>
+
+  <div class="navgroup">Revision</div>
+  <a href="#cheatsheet" style="color:var(--gold);font-weight:600;">★ Last-Min Cheatsheet</a>
+</nav>
+
+<!-- MAIN -->
+<main>
+<header class="top">
+  <div class="kick">23Z702 · Cryptography & Network Security</div>
+  <h2>Units 1 & 2 — Complete Exam Study Deck</h2>
+  <p>Every syllabus topic, taught step-by-step with worked examples and Bloom's-mapped practice questions.</p>
+  <div class="examstrip">
+    <div><b>50</b><small>Total marks</small></div>
+    <div><b>2</b><small>Sub-units</small></div>
+    <div><b>3·6·6·10</b><small>Marks per sub-unit</small></div>
+    <div><b>25</b><small>Topics covered</small></div>
+  </div>
+  <p class="printnote">Tip: click any topic to expand. Sub-panels (Explanation / Formulas / Examples / Questions) collapse independently. Use the checkboxes to track revision — progress saves in this browser. Ctrl/Cmd-P prints the whole deck expanded.</p>
+</header>
+
+<!-- ============ SUB-UNIT 1 ============ -->
+<section class="unit">
+<span class="unithead">Sub-Unit 1 · Security Concepts · Number Theory · Classical Ciphers</span>
+
+<!-- T1 OSI -->
+<article class="topic" id="t1">
+  <div class="topichead"><span class="num">1</span><h3>The OSI Security Architecture</h3><span class="chev">▶</span><input type="checkbox" data-k="t1"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">The <b>OSI Security Architecture</b> (defined in <b>ITU-T Recommendation X.800</b>) is a systematic framework that lets managers and vendors talk about security in a common language. It organises the whole problem of information security into three pillars.</p>
+      <div class="def"><span class="lbl">Definition</span> A structured way of defining and providing security requirements, built around <b>security attacks</b>, <b>security mechanisms</b>, and <b>security services</b>.</div>
+      <ul>
+        <li><b>Security attack</b> — any action that compromises the security of information owned by an organisation.</li>
+        <li><b>Security mechanism</b> — a process (or device) designed to detect, prevent, or recover from a security attack.</li>
+        <li><b>Security service</b> — a processing/communication service that enhances security, using one or more mechanisms.</li>
+      </ul>
+      <div class="keypt"><span class="lbl">Why it matters</span> X.800 is the scaffold for the next four topics — attacks, services, mechanisms and the network-security model all hang off it.</div>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Key Definitions to Reproduce</div><div class="subbody">
+      <div class="formula"><span class="lbl">Three pillars — memory hook</span> ATTACK &nbsp;→&nbsp; MECHANISM &nbsp;→&nbsp; SERVICE</div>
+      <p class="printnote">A 3-mark answer = name + one line each on the three pillars. A 6-mark answer = add the X.800 reference and one example per pillar.</p>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">Define the OSI security architecture and name its three components.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-und">Understand</span><span class="mk mk6">6</span></div><div class="qtext">Distinguish between a security mechanism and a security service with examples.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-ana">Analyze</span><span class="mk mk6">6</span></div><div class="qtext">Explain how the three pillars of X.800 relate to one another in securing an organisation.</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T2 Security Attacks -->
+<article class="topic" id="t2">
+  <div class="topichead"><span class="num">2</span><h3>Security Attacks (Passive & Active)</h3><span class="chev">▶</span><input type="checkbox" data-k="t2"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">A <b>security attack</b> is any action that compromises information security. X.800 and RFC 4949 split attacks into two families.</p>
+      <div class="def"><span class="lbl">Passive Attack</span> The attacker <b>only observes/monitors</b> transmissions — the goal is to obtain information. Nothing is altered, so it is <b>hard to detect</b> but <b>easy to prevent</b> (encryption). Emphasis is on <b>prevention</b>.</div>
+      <p>Two sub-types of passive attack:</p>
+      <ul>
+        <li><b>Release of message contents</b> — the attacker reads the actual message payload (e.g., an intercepted email).</li>
+        <li><b>Traffic analysis</b> — even if content is encrypted, the attacker studies patterns: who is talking to whom, frequency, length, timing.</li>
+      </ul>
+      <div class="def"><span class="lbl">Active Attack</span> The attacker <b>modifies</b> the data stream or creates a false one. Easy to detect but hard to prevent. Emphasis is on <b>detection + recovery</b>.</div>
+      <p>Four sub-types of active attack:</p>
+      <ul>
+        <li><b>Masquerade</b> — one entity pretends to be a different entity.</li>
+        <li><b>Replay</b> — capture data and re-transmit it later to produce an unauthorised effect.</li>
+        <li><b>Modification of messages</b> — some portion of a legitimate message is altered, delayed, or reordered.</li>
+        <li><b>Denial of Service (DoS)</b> — prevents normal use/management of communication facilities.</li>
+      </ul>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Compare Table</div><div class="subbody">
+      <table class="g"><tr><th>Feature</th><th>Passive</th><th>Active</th></tr>
+      <tr><td>Data altered?</td><td>No</td><td>Yes</td></tr>
+      <tr><td>Detection</td><td>Very hard</td><td>Easier</td></tr>
+      <tr><td>Prevention</td><td>Easier (encrypt)</td><td>Very hard</td></tr>
+      <tr><td>Emphasis</td><td>Prevention</td><td>Detection & recovery</td></tr>
+      <tr><td>Examples</td><td>Release of contents, Traffic analysis</td><td>Masquerade, Replay, Modification, DoS</td></tr></table>
+      <div class="formula"><span class="lbl">Memory hook</span> Passive = <b>2</b> types &nbsp;·&nbsp; Active = <b>4</b> types (M-R-M-D)</div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">List the two categories of security attacks with one example each.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-und">Understand</span><span class="mk mk6">6</span></div><div class="qtext">Differentiate passive and active attacks on detection, prevention, and emphasis.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk6">6</span></div><div class="qtext">Classify: (a) intercepting an encrypted call to see call frequency, (b) resending a captured bank transfer. Justify.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-ana">Analyze / Evaluate</span><span class="mk mk10">10</span></div><div class="qtext">Explain all sub-types of active and passive attacks with diagrams, and evaluate why passive attacks are harder to detect but easier to prevent than active attacks.</div><div class="hint">10-mark = 6 sub-types fully + comparison table + reasoned evaluation paragraph.</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T3 Security Services -->
+<article class="topic" id="t3">
+  <div class="topichead"><span class="num">3</span><h3>Security Services</h3><span class="chev">▶</span><input type="checkbox" data-k="t3"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">A <b>security service</b> (X.800) is a service that ensures adequate security of systems or data transfers, implemented by mechanisms. There are <b>five</b> categories.</p>
+      <ul>
+        <li><b>Authentication</b> — assurance that the communicating entity is who it claims to be. Two forms: <i>peer-entity</i> authentication and <i>data-origin</i> authentication.</li>
+        <li><b>Access Control</b> — prevents unauthorised use of a resource (who can access what, under which conditions).</li>
+        <li><b>Data Confidentiality</b> — protects data from unauthorised disclosure (includes protection against traffic analysis).</li>
+        <li><b>Data Integrity</b> — assures data received is exactly as sent (no modification, insertion, deletion, replay).</li>
+        <li><b>Non-repudiation</b> — prevents sender or receiver from denying a transmitted message.</li>
+      </ul>
+      <div class="keypt"><span class="lbl">Sometimes added</span> <b>Availability</b> — the system remains accessible to authorised users (targeted by DoS).</div>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Memory Hook</div><div class="subbody">
+      <div class="formula"><span class="lbl">Five services</span> A · A · C · I · N<br><span style="font-size:14px;">Authentication · Access control · Confidentiality · Integrity · Non-repudiation</span></div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">List the five security services defined by X.800.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-und">Understand</span><span class="mk mk6">6</span></div><div class="qtext">Explain confidentiality, integrity, and non-repudiation with a real-world example each.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk6">6</span></div><div class="qtext">For online banking, map each of the five services to a concrete threat it defends against.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-eva">Evaluate</span><span class="mk mk10">10</span></div><div class="qtext">Describe all five security services in detail and evaluate which are most critical for (a) military comms and (b) e-commerce, with justification.</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T4 Security Mechanisms -->
+<article class="topic" id="t4">
+  <div class="topichead"><span class="num">4</span><h3>Security Mechanisms</h3><span class="chev">▶</span><input type="checkbox" data-k="t4"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">A <b>security mechanism</b> is a technical tool that implements one or more security services. X.800 divides them into <b>specific</b> (tied to a protocol layer) and <b>pervasive</b> (not layer-specific).</p>
+      <p><b>Specific security mechanisms:</b></p>
+      <ul>
+        <li><b>Encipherment</b> — using maths (encryption) to hide data.</li>
+        <li><b>Digital signature</b> — cryptographic proof of source & integrity.</li>
+        <li><b>Access control</b> — mechanisms enforcing access rights.</li>
+        <li><b>Data integrity</b> — mechanisms assuring integrity of a unit/stream.</li>
+        <li><b>Authentication exchange</b> — ensuring identity via information exchange.</li>
+        <li><b>Traffic padding</b> — inserting bits into gaps to foil traffic analysis.</li>
+        <li><b>Routing control</b> — choosing secure routes for sensitive data.</li>
+        <li><b>Notarization</b> — using a trusted third party to assure properties.</li>
+      </ul>
+      <p><b>Pervasive security mechanisms:</b> trusted functionality, security labels, event detection, security audit trails, security recovery.</p>
+      <div class="keypt"><span class="lbl">Service ↔ Mechanism</span> Confidentiality ← encipherment · Integrity ← digital signature + data integrity · Non-repudiation ← digital signature + notarization · Authentication ← authentication exchange.</div>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Memory Hook</div><div class="subbody">
+      <div class="formula"><span class="lbl">8 specific mechanisms</span> E-D-A-D-A-T-R-N<br><span style="font-size:13px;">Encipher · Digital-sig · Access · Data-integrity · Auth-exchange · Traffic-pad · Routing · Notarization</span></div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">Name any three specific security mechanisms.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-und">Understand</span><span class="mk mk6">6</span></div><div class="qtext">Explain encipherment, digital signature, and traffic padding.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-ana">Analyze</span><span class="mk mk10">10</span></div><div class="qtext">Describe all specific and pervasive mechanisms, and map each of the five security services to the mechanism(s) that realise it.</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T5 Model -->
+<article class="topic" id="t5">
+  <div class="topichead"><span class="num">5</span><h3>A Model for Network Security</h3><span class="chev">▶</span><input type="checkbox" data-k="t5"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">This model shows the general architecture for securing a message sent between two <b>principals</b> across an insecure channel in the presence of an <b>opponent</b>.</p>
+      <p>The four basic tasks in designing a security service:</p>
+      <ol>
+        <li>Design an <b>algorithm</b> for the security-related transformation.</li>
+        <li>Generate the <b>secret information</b> (keys) used by the algorithm.</li>
+        <li>Develop <b>methods to distribute and share</b> the secret information.</li>
+        <li>Specify a <b>protocol</b> enabling the principals to use the transformation + secret for the service.</li>
+      </ol>
+      <div class="def"><span class="lbl">Trusted Third Party</span> Often required — e.g., to distribute secret keys to both parties, or to arbitrate disputes over authenticity (notarization).</div>
+      <p><b>Network access security model:</b> a related model where the threat is unwanted access (hackers, malware). Defence = <b>gatekeeper function</b> (login/password, firewalls) + <b>internal security controls</b> (monitoring, access control).</p>
+      <pre><span class="c">Sender ── transform(msg,key) ──► [ INSECURE CHANNEL ] ──► inverse-transform ──► Receiver</span>
+                    ▲                    ▲                         ▲
+                 secret key          Opponent                  secret key
+                    │                                              │
+                    └──────── Trusted Third Party (key dist) ──────┘</pre>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">State the four tasks in designing a security service.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-und">Understand</span><span class="mk mk6">6</span></div><div class="qtext">Draw and explain the model for network security.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-ana">Analyze</span><span class="mk mk10">10</span></div><div class="qtext">Explain both the network-security and network-access-security models, contrasting the roles of trusted third party and gatekeeper.</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T6 Fermat -->
+<article class="topic" id="t6">
+  <div class="topichead"><span class="num">6</span><h3>Fermat's Theorem (Fermat's Little Theorem)</h3><span class="chev">▶</span><input type="checkbox" data-k="t6"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">Fermat's Little Theorem is a cornerstone of number theory used heavily in RSA and primality testing. It relates powers of a number to a prime modulus.</p>
+      <div class="keypt"><span class="lbl">Condition</span> <b>p</b> must be prime, and <b>a</b> must not be divisible by p (i.e. gcd(a,p)=1 for the second form).</div>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Formulas</div><div class="subbody">
+      <div class="formula lg"><span class="lbl">Form 1</span> a<sup>p−1</sup> ≡ 1 (mod p)</div>
+      <div class="formula lg"><span class="lbl">Form 2 (always holds)</span> a<sup>p</sup> ≡ a (mod p)</div>
+    </div></div>
+    <div class="sub"><div class="subhead ex"><span class="dot"></span>Worked Example</div><div class="subbody">
+      <div class="example">
+        <div class="extitle">Example — compute 3<sup>10</sup> mod 11</div>
+        <div class="step"><span class="st">Step 1 — Check conditions.</span> p = 11 is prime, a = 3 not divisible by 11. ✓</div>
+        <div class="step"><span class="st">Step 2 — Apply Form 1.</span> a<sup>p−1</sup> = 3<sup>11−1</sup> = 3<sup>10</sup> ≡ 1 (mod 11).</div>
+        <div class="step"><span class="st">Answer.</span> 3<sup>10</sup> mod 11 = <b>1</b> — no long multiplication needed.</div>
+        <div class="extitle">Example 2 — compute 3<sup>201</sup> mod 11</div>
+        <div class="step"><span class="st">Step 1.</span> Write 201 = 10×20 + 1.</div>
+        <div class="step"><span class="st">Step 2.</span> 3<sup>201</sup> = (3<sup>10</sup>)<sup>20</sup> · 3<sup>1</sup> ≡ 1<sup>20</sup> · 3 ≡ <b>3 (mod 11)</b>.</div>
+      </div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">State Fermat's little theorem in both forms.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk6">6</span></div><div class="qtext">Using Fermat's theorem, find 5<sup>12</sup> mod 13 and 2<sup>100</sup> mod 13.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk6">6</span></div><div class="qtext">Compute 7<sup>222</sup> mod 11 showing the reduction of the exponent.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-und">Understand</span><span class="mk mk10">10</span></div><div class="qtext">State and prove Fermat's little theorem, then apply it to find the multiplicative inverse of 3 mod 11.</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T7 Euler -->
+<article class="topic" id="t7">
+  <div class="topichead"><span class="num">7</span><h3>Euler's Theorem & Euler's Totient Function</h3><span class="chev">▶</span><input type="checkbox" data-k="t7"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">Euler's theorem generalises Fermat's to <b>any</b> modulus n (not just primes). It needs the <b>totient function</b> φ(n) = count of integers in 1…n that are coprime to n.</p>
+      <div class="def"><span class="lbl">Totient rules</span> If p is prime: φ(p) = p−1. &nbsp; If n = p·q (p,q distinct primes): φ(n) = (p−1)(q−1). &nbsp; φ is multiplicative for coprime factors.</div>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Formulas</div><div class="subbody">
+      <div class="formula lg"><span class="lbl">Euler's Theorem</span> a<sup>φ(n)</sup> ≡ 1 (mod n) &nbsp; when gcd(a,n)=1</div>
+      <div class="formula"><span class="lbl">Totient of a prime</span> φ(p) = p − 1</div>
+      <div class="formula"><span class="lbl">Totient of product of two primes</span> φ(pq) = (p−1)(q−1)</div>
+    </div></div>
+    <div class="sub"><div class="subhead ex"><span class="dot"></span>Worked Example</div><div class="subbody">
+      <div class="example">
+        <div class="extitle">Example — φ(35) and 4<sup>φ(35)</sup> mod 35</div>
+        <div class="step"><span class="st">Step 1 — Factor.</span> 35 = 5 × 7, both prime.</div>
+        <div class="step"><span class="st">Step 2 — Totient.</span> φ(35) = (5−1)(7−1) = 4 × 6 = <b>24</b>.</div>
+        <div class="step"><span class="st">Step 3 — Apply Euler.</span> gcd(4,35)=1, so 4<sup>24</sup> ≡ <b>1 (mod 35)</b>.</div>
+        <div class="extitle">Example 2 — find 7<sup>4</sup> mod 10</div>
+        <div class="step"><span class="st">Step 1.</span> φ(10)=φ(2)φ(5)=1×4=4.</div>
+        <div class="step"><span class="st">Step 2.</span> 7<sup>4</sup> ≡ 1 (mod 10). Check: 7<sup>4</sup>=2401, 2401 mod 10 = 1. ✓</div>
+      </div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">Define Euler's totient function and give φ(p) for prime p.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk6">6</span></div><div class="qtext">Compute φ(21), φ(40), and φ(13).</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk6">6</span></div><div class="qtext">Using Euler's theorem find 3<sup>φ(20)</sup> mod 20 and hence 3<sup>9</sup> mod 20.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-und">Understand</span><span class="mk mk10">10</span></div><div class="qtext">State and prove Euler's theorem; show Fermat's theorem is its special case; compute a modular inverse using it.</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T8 Euclid -->
+<article class="topic" id="t8">
+  <div class="topichead"><span class="num">8</span><h3>Euclidean & Extended Euclidean Algorithm</h3><span class="chev">▶</span><input type="checkbox" data-k="t8"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">The <b>Euclidean algorithm</b> finds gcd(a,b) by repeated remainder. The <b>Extended</b> version also finds integers x,y with ax+by=gcd — which gives the <b>modular inverse</b> needed in Hill cipher & RSA.</p>
+      <div class="def"><span class="lbl">Core idea</span> gcd(a,b) = gcd(b, a mod b), repeated until the remainder is 0. The last non-zero remainder is the gcd.</div>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Formulas</div><div class="subbody">
+      <div class="formula lg"><span class="lbl">Euclid recurrence</span> gcd(a, b) = gcd(b, a mod b), &nbsp; gcd(a,0)=a</div>
+      <div class="formula"><span class="lbl">Bézout / inverse</span> a·x + n·y = gcd(a,n); if gcd=1 then x = a<sup>−1</sup> mod n</div>
+    </div></div>
+    <div class="sub"><div class="subhead ex"><span class="dot"></span>Worked Example</div><div class="subbody">
+      <div class="example">
+        <div class="extitle">Example A — gcd(252, 198)</div>
+        <div class="step"><span class="st">252 = 1×198 + 54</span></div>
+        <div class="step"><span class="st">198 = 3×54 + 36</span></div>
+        <div class="step"><span class="st">54 = 1×36 + 18</span></div>
+        <div class="step"><span class="st">36 = 2×18 + 0</span> → last non-zero remainder = <b>gcd = 18</b>.</div>
+        <div class="extitle">Example B — inverse of 3 mod 26 (Extended)</div>
+        <div class="step"><span class="st">Goal.</span> find x with 3x ≡ 1 (mod 26).</div>
+        <div class="step"><span class="st">Trial via Bézout.</span> 26 = 8×3 + 2 → 3 = 1×2 + 1 → back-substitute: 1 = 3 − 1×2, and 2 = 26 − 8×3, so 1 = 3 − (26 − 8×3) = 9×3 − 26.</div>
+        <div class="step"><span class="st">Read coefficient of 3.</span> x = 9 → <b>3<sup>−1</sup> ≡ 9 (mod 26)</b>. Check 3×9=27≡1. ✓</div>
+      </div>
+      <div class="keypt"><span class="lbl">Exam link</span> This is exactly the step used in Hill-cipher decryption to invert the determinant.</div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">State the Euclidean algorithm recurrence for gcd.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk6">6</span></div><div class="qtext">Find gcd(1970, 1066) using the Euclidean algorithm.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk6">6</span></div><div class="qtext">Using the extended Euclidean algorithm, find the multiplicative inverse of 17 mod 26.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk10">10</span></div><div class="qtext">Compute gcd(4864,3458), then find 11<sup>−1</sup> mod 26 by the extended algorithm, showing every back-substitution.</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T9 Caesar -->
+<article class="topic" id="t9">
+  <div class="topichead"><span class="num">9</span><h3>Caesar Cipher</h3><span class="chev">▶</span><input type="checkbox" data-k="t9"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">The <b>Caesar cipher</b> is the earliest substitution cipher: every letter is shifted a fixed number of places down the alphabet. It is <b>monoalphabetic</b> (one fixed mapping) with only <b>25 usable keys</b>.</p>
+      <div class="def"><span class="lbl">Mapping</span> A=0, B=1, …, Z=25. The key k is the shift amount (Caesar himself used k=3).</div>
+      <div class="warn"><span class="lbl">Weakness</span> Only 25 keys → trivially broken by <b>brute force</b>. Also vulnerable to frequency analysis.</div>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Formulas</div><div class="subbody">
+      <div class="formula lg"><span class="lbl">Encryption</span> C = (P + k) mod 26</div>
+      <div class="formula lg"><span class="lbl">Decryption</span> P = (C − k) mod 26</div>
+    </div></div>
+    <div class="sub"><div class="subhead ex"><span class="dot"></span>Worked Example</div><div class="subbody">
+      <div class="example">
+        <div class="extitle">Encrypt "HELLO" with k = 3</div>
+        <div class="step"><span class="st">Convert.</span> H=7, E=4, L=11, L=11, O=14.</div>
+        <div class="step"><span class="st">Add k=3 mod 26.</span> 10, 7, 14, 14, 17.</div>
+        <div class="step"><span class="st">Back to letters.</span> 10=K, 7=H, 14=O, 14=O, 17=R → <b>KHOOR</b>.</div>
+        <div class="step"><span class="st">Decrypt check.</span> (10−3)=7=H, … recovers HELLO. ✓</div>
+      </div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">Write the encryption and decryption formulas of the Caesar cipher.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk6">6</span></div><div class="qtext">Encrypt "NETWORK" with k=5 and decrypt the result to verify.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-ana">Analyze</span><span class="mk mk6">6</span></div><div class="qtext">Explain why the Caesar cipher is insecure and how brute-force cryptanalysis breaks it.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-eva">Evaluate</span><span class="mk mk10">10</span></div><div class="qtext">Define the Caesar cipher, encrypt a sample, and critically evaluate its security vs a monoalphabetic substitution cipher (key-space & frequency analysis).</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T10 Monoalphabetic -->
+<article class="topic" id="t10">
+  <div class="topichead"><span class="num">10</span><h3>Monoalphabetic Cipher</h3><span class="chev">▶</span><input type="checkbox" data-k="t10"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">A <b>monoalphabetic substitution cipher</b> replaces each plaintext letter with a fixed but <b>arbitrary</b> ciphertext letter — the key is a full permutation of the 26 letters, not just a shift.</p>
+      <div class="keypt"><span class="lbl">Key space</span> 26! ≈ 4×10<sup>26</sup> keys — far too many to brute force, yet still broken easily.</div>
+      <div class="warn"><span class="lbl">Weakness</span> <b>Frequency analysis</b>: the fixed mapping preserves letter-frequency patterns of the language (E, T, A most common in English), so the cipher leaks structure.</div>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Key Property</div><div class="subbody">
+      <div class="formula"><span class="lbl">Key space</span> 26! ≈ 4 × 10<sup>26</sup> possible mappings</div>
+      <p>Contrast: Caesar has only 25 keys (a monoalphabetic cipher whose key is restricted to a shift).</p>
+    </div></div>
+    <div class="sub"><div class="subhead ex"><span class="dot"></span>Worked Example</div><div class="subbody">
+      <div class="example">
+        <div class="extitle">Using a sample substitution key</div>
+        <div class="step"><span class="st">Key map (plain→cipher).</span> a→Q, b→W, c→E, … define a fixed permutation.</div>
+        <div class="step"><span class="st">Encrypt "cab".</span> c→E, a→Q, b→W → <b>EQW</b>.</div>
+        <div class="step"><span class="st">Decrypt.</span> Reverse the map: E→c, Q→a, W→b → cab. ✓</div>
+        <div class="step"><span class="st">Cryptanalysis.</span> Count ciphertext letter frequencies; match the most frequent to E, T, A… to recover the key without brute force.</div>
+      </div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">What is a monoalphabetic cipher? State its key space.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-und">Understand</span><span class="mk mk6">6</span></div><div class="qtext">Why does a 26! key space still fall to cryptanalysis? Explain frequency analysis.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-ana">Analyze</span><span class="mk mk10">10</span></div><div class="qtext">Compare Caesar, monoalphabetic, and Playfair ciphers on key space and resistance to frequency analysis.</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T11 Playfair -->
+<article class="topic" id="t11">
+  <div class="topichead"><span class="num">11</span><h3>Playfair Cipher</h3><span class="chev">▶</span><input type="checkbox" data-k="t11"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">The <b>Playfair cipher</b> is the best-known <b>polygraphic</b> cipher — it encrypts <b>digrams</b> (letter pairs) using a 5×5 key matrix, so it hides single-letter frequencies.</p>
+      <p><b>Building the 5×5 matrix:</b></p>
+      <ol>
+        <li>Write the keyword (drop repeated letters) into a 5×5 grid.</li>
+        <li>Fill remaining cells with the rest of the alphabet in order.</li>
+        <li><b>I and J share one cell</b> (25 cells for 26 letters).</li>
+      </ol>
+      <p><b>Encryption rules (per digram):</b></p>
+      <ul>
+        <li><b>Same row</b> → replace each letter with the one to its <b>right</b> (wrap around).</li>
+        <li><b>Same column</b> → replace each with the one <b>below</b> (wrap around).</li>
+        <li><b>Rectangle</b> → each letter is replaced by the letter in its own row at the <b>other letter's column</b>.</li>
+        <li>Repeated letter in a pair → insert filler <b>X</b>; pad final lone letter with X.</li>
+      </ul>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Rules Summary</div><div class="subbody">
+      <div class="formula"><span class="lbl">Three digram rules</span> Same Row → Right &nbsp;·&nbsp; Same Column → Down &nbsp;·&nbsp; Rectangle → swap columns</div>
+    </div></div>
+    <div class="sub"><div class="subhead ex"><span class="dot"></span>Worked Example</div><div class="subbody">
+      <div class="example">
+        <div class="extitle">Keyword "MONARCHY", encrypt "HELLO"</div>
+        <div class="step"><span class="st">Step 1 — Build matrix.</span></div>
+        <table class="sbox"><tr><td>M</td><td>O</td><td>N</td><td>A</td><td>R</td></tr><tr><td>C</td><td>H</td><td>Y</td><td>B</td><td>D</td></tr><tr><td>E</td><td>F</td><td>G</td><td>I/J</td><td>K</td></tr><tr><td>L</td><td>P</td><td>Q</td><td>S</td><td>T</td></tr><tr><td>U</td><td>V</td><td>W</td><td>X</td><td>Z</td></tr></table>
+        <div class="step"><span class="st">Step 2 — Split into digrams.</span> HE LL O → the LL repeats, insert X: HE LX LO.</div>
+        <div class="step"><span class="st">Step 3 — Encrypt each pair.</span>
+          <br>HE → same? H(row2,col2), E(row3,col1) → rectangle → H→row2 col1 = C, E→row3 col2 = F → <b>CF</b>.
+          <br>LX → L(row4,col1), X(row5,col4) → rectangle → L→row4 col4 = S, X→row5 col1 = U → <b>SU</b>.
+          <br>LO → L(row4,col1), O(row1,col2) → rectangle → L→row4 col2 = P, O→row1 col1 = M → <b>PM</b>.
+        </div>
+        <div class="step"><span class="st">Ciphertext.</span> <b>CFSUPM</b>.</div>
+      </div>
+      <div class="keypt"><span class="lbl">Decryption</span> Reverse rules: same row → left, same column → up, rectangle → same column-swap logic.</div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">State the three digram encryption rules of the Playfair cipher.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk6">6</span></div><div class="qtext">Build the Playfair matrix for keyword "SECURITY" and encrypt "COMMUNICATE".</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk10">10</span></div><div class="qtext">Using keyword "MONARCHY", encrypt "INSTRUMENTS" and decrypt it back, showing matrix and every digram rule used.</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T12 Hill -->
+<article class="topic" id="t12">
+  <div class="topichead"><span class="num">12</span><h3>Hill Cipher</h3><span class="chev">▶</span><input type="checkbox" data-k="t12"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">The <b>Hill cipher</b> is a <b>polygraphic substitution</b> cipher based on <b>linear algebra</b>. It encrypts a block of letters at once by multiplying a plaintext column vector by a key matrix, mod 26.</p>
+      <div class="def"><span class="lbl">Setup</span> Letters → numbers (A=0…Z=25). For a 2×2 key, process 2 letters per block. Encryption is matrix × vector mod 26.</div>
+      <div class="warn"><span class="lbl">Decryption condition</span> The key matrix must be invertible mod 26, i.e. <b>gcd(det(K),26)=1</b>. If gcd ≠ 1 there is no modular inverse and decryption is impossible.</div>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Formulas</div><div class="subbody">
+      <div class="formula lg"><span class="lbl">Encryption</span> C = K · P (mod 26)</div>
+      <div class="formula lg"><span class="lbl">Decryption</span> P = K<sup>−1</sup> · C (mod 26)</div>
+      <div class="formula"><span class="lbl">Determinant (2×2)</span> det(K) = ad − bc</div>
+      <div class="formula"><span class="lbl">Inverse (2×2)</span> K<sup>−1</sup> = (det K)<sup>−1</sup> · [ d &nbsp;−b ; &nbsp;−c &nbsp;a ] (mod 26)</div>
+    </div></div>
+    <div class="sub"><div class="subhead ex"><span class="dot"></span>Worked Example (from your notes)</div><div class="subbody">
+      <div class="example">
+        <div class="extitle">Encrypt "HELP" with K = [[3,3],[2,5]]</div>
+        <div class="step"><span class="st">Step 1 — Blocks.</span> HE | LP (2 letters each for a 2×2 key).</div>
+        <div class="step"><span class="st">Step 2 — Numbers.</span> H=7, E=4, L=11, P=15.</div>
+        <div class="step"><span class="st">Step 3 — Block 1 vector.</span> P₁ = [7 ; 4].</div>
+        <div class="step"><span class="st">Step 4 — Multiply.</span> row1 = 3×7+3×4 = 33; row2 = 2×7+5×4 = 34 → [33 ; 34].</div>
+        <div class="step"><span class="st">Step 5 — mod 26.</span> 33 mod 26 = 7; 34 mod 26 = 8 → [7 ; 8] → <b>HI</b>.</div>
+        <div class="step"><span class="st">Step 6 — Block 2.</span> P₂=[11;15]; row1=3×11+3×15=78; row2=2×11+5×15=97 → [78;97] mod 26 = [0;19] → <b>AT</b>.</div>
+        <div class="step"><span class="st">Ciphertext.</span> HELP → <b>HIAT</b>.</div>
+        <div class="extitle">Decrypt "HIAT" back</div>
+        <div class="step"><span class="st">det(K).</span> (3×5)−(3×2)=15−6=9.</div>
+        <div class="step"><span class="st">det⁻¹ mod 26.</span> 9×3=27≡1 → 9<sup>−1</sup>=3.</div>
+        <div class="step"><span class="st">Adjugate.</span> [d −b; −c a] = [5 −3; −2 3].</div>
+        <div class="step"><span class="st">K⁻¹.</span> 3×[5 −3; −2 3] = [15 −9; −6 9] → mod 26 → [15 17; 20 9].</div>
+        <div class="step"><span class="st">Decrypt HI=[7;8].</span> row1=15×7+17×8=241≡7; row2=20×7+9×8=212≡4 → [7;4] → <b>HE</b>.</div>
+        <div class="step"><span class="st">Decrypt AT=[0;19].</span> row1=17×19=323≡11; row2=9×19=171≡15 → [11;15] → <b>LP</b>. Recovers HELP. ✓</div>
+      </div>
+      <div class="keypt"><span class="lbl">Negative mod trick</span> −9 → −9+26 = 17; −6 → 20; −3 → 23. Always add 26 until positive.</div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">Write the Hill cipher encryption and decryption equations.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk6">6</span></div><div class="qtext">Encrypt "ACT" using K=[[6,24,1],[13,16,10],[20,17,15]] mod 26 (3×3 block).</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk10">10</span></div><div class="qtext">Encrypt "HELP" with K=[[3,3],[2,5]], then fully decrypt — including det, det⁻¹, and K⁻¹ derivation.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-ana">Analyze</span><span class="mk mk6">6</span></div><div class="qtext">Given det(K)=4, explain why the matrix cannot be used and what condition a valid Hill key must satisfy.</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T13 Vigenere -->
+<article class="topic" id="t13">
+  <div class="topichead"><span class="num">13</span><h3>Vigenère Cipher</h3><span class="chev">▶</span><input type="checkbox" data-k="t13"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">The <b>Vigenère cipher</b> is a <b>polyalphabetic substitution</b> cipher: it uses a keyword to apply <b>different Caesar shifts</b> to different positions, smoothing out letter frequencies.</p>
+      <div class="def"><span class="lbl">Idea</span> Repeat the keyword across the plaintext; each plaintext letter is shifted by the corresponding key letter's value (A=0…Z=25).</div>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Formulas</div><div class="subbody">
+      <div class="formula lg"><span class="lbl">Encryption</span> C<sub>i</sub> = (P<sub>i</sub> + K<sub>i</sub>) mod 26</div>
+      <div class="formula lg"><span class="lbl">Decryption</span> P<sub>i</sub> = (C<sub>i</sub> − K<sub>i</sub>) mod 26</div>
+    </div></div>
+    <div class="sub"><div class="subhead ex"><span class="dot"></span>Worked Example</div><div class="subbody">
+      <div class="example">
+        <div class="extitle">Encrypt "HELLO" with keyword "KEY"</div>
+        <div class="step"><span class="st">Step 1 — Repeat key.</span> HELLO / KEYKE.</div>
+        <div class="step"><span class="st">Step 2 — Numbers.</span> P: 7 4 11 11 14 · K: 10 4 24 10 4.</div>
+        <div class="step"><span class="st">Step 3 — Add mod 26.</span> (7+10)=17, (4+4)=8, (11+24)=35→9, (11+10)=21, (14+4)=18.</div>
+        <div class="step"><span class="st">Step 4 — Letters.</span> 17=R, 8=I, 9=J, 21=V, 18=S → <b>RIJVS</b>.</div>
+        <div class="step"><span class="st">Decrypt.</span> Subtract key mod 26 → recovers HELLO. ✓</div>
+      </div>
+      <div class="keypt"><span class="lbl">Vs Caesar</span> Caesar = one shift for all letters. Vigenère = many shifts (one per key letter), so the same plaintext letter can map to different ciphertext letters.</div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">Define a polyalphabetic cipher and give the Vigenère encryption formula.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk6">6</span></div><div class="qtext">Encrypt "SECURITY" with keyword "KEY".</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-und">Understand</span><span class="mk mk6">6</span></div><div class="qtext">Explain how Vigenère resists the frequency analysis that breaks monoalphabetic ciphers.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-eva">Evaluate</span><span class="mk mk10">10</span></div><div class="qtext">Encrypt & decrypt a sample with Vigenère, then evaluate its strength vs Caesar and the role of key length (Kasiski / repeating key weakness).</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T14 Vernam -->
+<article class="topic" id="t14">
+  <div class="topichead"><span class="num">14</span><h3>Vernam Cipher</h3><span class="chev">▶</span><input type="checkbox" data-k="t14"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">The <b>Vernam cipher</b> is a symmetric <b>stream cipher</b> that combines each plaintext bit/character with a key using <b>XOR</b>. The same key operation both encrypts and decrypts.</p>
+      <div class="def"><span class="lbl">XOR magic property</span> (A ⊕ B) ⊕ B = A — so XOR-ing ciphertext with the same key restores the plaintext.</div>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Formulas</div><div class="subbody">
+      <div class="formula lg"><span class="lbl">Encryption</span> C = P ⊕ K</div>
+      <div class="formula lg"><span class="lbl">Decryption</span> P = C ⊕ K</div>
+      <div class="formula"><span class="lbl">Core identity</span> X ⊕ K ⊕ K = X</div>
+      <p class="printnote">Textbook character-based variant sometimes uses C = (P + K) mod 26 — know both the XOR (binary) and the mod-26 forms.</p>
+    </div></div>
+    <div class="sub"><div class="subhead ex"><span class="dot"></span>Worked Example</div><div class="subbody">
+      <div class="example">
+        <div class="extitle">Binary XOR form</div>
+        <div class="step"><span class="st">Plaintext.</span> 10110010</div>
+        <div class="step"><span class="st">Key.</span> 01101101</div>
+        <div class="step"><span class="st">XOR → Ciphertext.</span> 11011111</div>
+        <div class="step"><span class="st">Decrypt.</span> 11011111 ⊕ 01101101 = 10110010 = original. ✓</div>
+        <div class="extitle">Mod-26 character form — "HELLO" ⊞ "XMCKL"</div>
+        <div class="step"><span class="st">(7+23)=30 mod 26=4=E, (4+12)=16=Q, (11+2)=13=N, (11+10)=21=V, (14+11)=25=Z</span> → <b>EQNVZ</b>.</div>
+      </div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">State the encryption/decryption operation of the Vernam cipher.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk6">6</span></div><div class="qtext">XOR-encrypt P=1010101 with K=1100110 and decrypt to verify.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-und">Understand</span><span class="mk mk6">6</span></div><div class="qtext">Explain why the same XOR operation works for both encryption and decryption.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-ana">Analyze</span><span class="mk mk10">10</span></div><div class="qtext">Describe the Vernam cipher, give binary & mod-26 examples, and explain the exact conditions under which it becomes a One-Time Pad.</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T15 OTP -->
+<article class="topic" id="t15">
+  <div class="topichead"><span class="num">15</span><h3>One-Time Pad (OTP)</h3><span class="chev">▶</span><input type="checkbox" data-k="t15"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">A <b>One-Time Pad</b> is a Vernam cipher that achieves <b>perfect secrecy</b> — provably unbreakable — when four strict conditions hold.</p>
+      <div class="def"><span class="lbl">The four OTP conditions</span> 1) Key is <b>truly random</b>; 2) Key is <b>as long as</b> the plaintext; 3) Key is <b>never reused</b>; 4) Key is kept <b>completely secret</b>.</div>
+      <div class="keypt"><span class="lbl">Perfect secrecy</span> Ciphertext gives the attacker <b>zero</b> information about plaintext — every plaintext of that length is equally likely (Shannon).</div>
+      <div class="warn"><span class="lbl">Practical problems</span> Key must equal message length → huge key; secure key distribution is hard; key must never repeat. This impracticality is why OTP is rarely used despite being unbreakable.</div>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Formula & Conditions</div><div class="subbody">
+      <div class="formula lg"><span class="lbl">Same as Vernam</span> C = P ⊕ K &nbsp;·&nbsp; P = C ⊕ K</div>
+      <div class="formula"><span class="lbl">Becomes OTP when</span> Random + Length = message + Never reused + Secret</div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">List the four conditions that make a Vernam cipher a One-Time Pad.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-und">Understand</span><span class="mk mk6">6</span></div><div class="qtext">Explain the concept of perfect secrecy and why OTP achieves it.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-eva">Evaluate</span><span class="mk mk10">10</span></div><div class="qtext">"The One-Time Pad is unbreakable yet impractical." Justify both halves of this statement with reasons and an example.</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T16 Rail Fence -->
+<article class="topic" id="t16">
+  <div class="topichead"><span class="num">16</span><h3>Rail Fence & Transposition Techniques</h3><span class="chev">▶</span><input type="checkbox" data-k="t16"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead"><b>Transposition ciphers</b> don't substitute letters — they <b>rearrange</b> their positions. The letters stay the same; only their order changes.</p>
+      <p><b>Rail Fence:</b> write the plaintext in a zig-zag across a number of "rails" (rows), then read off row by row.</p>
+      <p><b>Columnar (Row) Transposition:</b> write plaintext in rows under a keyword, then read columns in the order given by the alphabetical rank of the keyword letters.</p>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Key Idea</div><div class="subbody">
+      <div class="formula"><span class="lbl">Transposition</span> Ciphertext = re-ordering of plaintext letters (positions change, letters don't)</div>
+      <div class="keypt"><span class="lbl">Weakness</span> Letter frequencies are unchanged, so transposition alone is detectable; strength improves with multiple rounds.</div>
+    </div></div>
+    <div class="sub"><div class="subhead ex"><span class="dot"></span>Worked Example</div><div class="subbody">
+      <div class="example">
+        <div class="extitle">Rail Fence — "MEETMEAFTER" with 3 rails</div>
+        <div class="step"><span class="st">Step 1 — Zig-zag placement.</span></div>
+        <pre>Rail 1: M . . . M . . . T . .
+Rail 2: . E . T . E . F . E .
+Rail 3: . . E . . . A . . . R</pre>
+        <div class="step"><span class="st">Step 2 — Read row by row.</span> Rail1: M M T · Rail2: E T E F E · Rail3: E A R.</div>
+        <div class="step"><span class="st">Ciphertext.</span> <b>MMTETEFEEAR</b>.</div>
+        <div class="step"><span class="st">Decrypt.</span> Rebuild the zig-zag frame of the same size, fill rows in read order, then read the zig-zag.</div>
+        <div class="extitle">Columnar — key "4312567" on "ATTACKPOSTPONED..."</div>
+        <div class="step"><span class="st">Write rows under the numbered key, then read columns in key-number order (1,2,3,…) to get ciphertext.</span></div>
+      </div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">What is a transposition cipher? How does it differ from substitution?</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk6">6</span></div><div class="qtext">Encrypt "WEAREDISCOVERED" using rail fence with 3 rails.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk10">10</span></div><div class="qtext">Encrypt a message using columnar transposition with a keyword, then apply a second round and explain why double transposition is stronger.</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T17 Book Cipher -->
+<article class="topic" id="t17">
+  <div class="topichead"><span class="num">17</span><h3>Book Cipher</h3><span class="chev">▶</span><input type="checkbox" data-k="t17"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">A <b>Book cipher</b> uses an agreed <b>reference text/book</b> as the key. Plaintext is represented by the <b>locations</b> of words or letters in that book, not by transformed letters.</p>
+      <div class="def"><span class="lbl">Coordinates</span> Typically <b>Page : Line : Word</b> or <b>Page : Line : Word : Character</b>. The receiver looks up each coordinate in the same book to recover the text.</div>
+      <div class="keypt"><span class="lbl">Key = the book</span> Both parties need the identical book <b>and edition</b> (page/line numbering must match).</div>
+    </div></div>
+    <div class="sub"><div class="subhead ex"><span class="dot"></span>Worked Example</div><div class="subbody">
+      <div class="example">
+        <div class="extitle">Encode "MEET" from a shared page</div>
+        <div class="step"><span class="st">Book line 3.</span> "WE WILL MEET TOMORROW" → words: 1=WE, 2=WILL, 3=MEET, 4=TOMORROW.</div>
+        <div class="step"><span class="st">Locate MEET.</span> Page 1, Line 3, Word 3 → send <b>1:3:3</b>.</div>
+        <div class="step"><span class="st">Character-level.</span> The letter E (2nd char of MEET) → 1:3:3:2.</div>
+        <div class="step"><span class="st">Decrypt.</span> Receiver opens same book at 1:3:3 → reads "MEET". ✓</div>
+      </div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">What is the key in a book cipher, and what coordinate format is used?</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-und">Understand</span><span class="mk mk6">6</span></div><div class="qtext">Explain encryption and decryption in a book cipher and why the edition must match.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-eva">Evaluate</span><span class="mk mk6">6</span></div><div class="qtext">Discuss the advantages (large key space, numeric ciphertext) and disadvantages of book ciphers.</div></div>
+    </div></div>
+  </div>
+</article>
+</section>
+
+<!-- ============ SUB-UNIT 2 ============ -->
+<section class="unit">
+<span class="unithead">Sub-Unit 2 · Symmetric Ciphers · PRNGs · DES</span>
+
+<!-- T18 Block vs Stream -->
+<article class="topic" id="t18">
+  <div class="topichead"><span class="num">18</span><h3>Block Ciphers vs Stream Ciphers</h3><span class="chev">▶</span><input type="checkbox" data-k="t18"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">Two ways symmetric ciphers process plaintext.</p>
+      <div class="def"><span class="lbl">Block cipher</span> Encrypts a <b>fixed-size block</b> (e.g. 64 or 128 bits) at a time as a unit. Same key → same block mapping. Examples: DES, AES.</div>
+      <div class="def"><span class="lbl">Stream cipher</span> Encrypts <b>one bit/byte at a time</b> using a pseudorandom keystream XOR-ed with plaintext. Examples: RC4, Vernam.</div>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Compare Table</div><div class="subbody">
+      <table class="g"><tr><th>Feature</th><th>Block</th><th>Stream</th></tr>
+      <tr><td>Unit</td><td>Block (64/128 bits)</td><td>Bit / byte</td></tr>
+      <tr><td>Speed</td><td>Slower</td><td>Faster</td></tr>
+      <tr><td>Core op</td><td>Substitution + permutation</td><td>XOR with keystream</td></tr>
+      <tr><td>Error propagation</td><td>Higher (whole block)</td><td>Low (per bit)</td></tr>
+      <tr><td>Examples</td><td>DES, AES, Blowfish</td><td>RC4, Vernam, A5/1</td></tr></table>
+      <div class="formula"><span class="lbl">Stream core</span> C<sub>i</sub> = P<sub>i</sub> ⊕ keystream<sub>i</sub></div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">Define block and stream ciphers with one example each.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-und">Understand</span><span class="mk mk6">6</span></div><div class="qtext">Compare block vs stream ciphers on unit size, speed, and error propagation.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-ana">Analyze</span><span class="mk mk6">6</span></div><div class="qtext">For streaming video vs file storage, which cipher type suits each and why?</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T19 Random bit gen -->
+<article class="topic" id="t19">
+  <div class="topichead"><span class="num">19</span><h3>Random Bit Generation — Principles</h3><span class="chev">▶</span><input type="checkbox" data-k="t19"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">Cryptography needs unpredictable numbers for keys, nonces, and IVs. Random sources fall into two classes.</p>
+      <div class="def"><span class="lbl">TRNG (True RNG)</span> Uses a <b>physical source</b> of entropy (thermal noise, radioactive decay, mouse jitter). Non-deterministic, non-reproducible.</div>
+      <div class="def"><span class="lbl">PRNG (Pseudorandom RNG)</span> Uses a <b>deterministic algorithm</b> + seed to produce a stream that looks random. Reproducible from the seed.</div>
+      <p><b>Two requirements</b> for a cryptographic bit generator:</p>
+      <ul>
+        <li><b>Randomness</b> — the sequence passes statistical tests (uniform distribution, independence).</li>
+        <li><b>Unpredictability</b> — even knowing previous bits, the next bit cannot be predicted (forward/backward unpredictability).</li>
+      </ul>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Key Terms</div><div class="subbody">
+      <div class="formula"><span class="lbl">Two criteria</span> Randomness &nbsp;+&nbsp; Unpredictability</div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">Differentiate TRNG and PRNG.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-und">Understand</span><span class="mk mk6">6</span></div><div class="qtext">Explain the two requirements (randomness, unpredictability) for cryptographic random bit generators.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-ana">Analyze</span><span class="mk mk6">6</span></div><div class="qtext">Why is a TRNG unsuitable for reproducing a keystream at the receiver, and how do PRNGs solve this?</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T20 PRNG principles -->
+<article class="topic" id="t20">
+  <div class="topichead"><span class="num">20</span><h3>Principles of Pseudorandom Number Generation</h3><span class="chev">▶</span><input type="checkbox" data-k="t20"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">A PRNG expands a short random <b>seed</b> into a long pseudorandom sequence via a deterministic function. Design goals ensure the output is usable in cryptography.</p>
+      <ul>
+        <li><b>Uniformity</b> — output bits are roughly 50/50, evenly distributed.</li>
+        <li><b>Scalability</b> — any extracted subsequence also passes randomness tests.</li>
+        <li><b>Consistency</b> — behaviour is consistent across seeds.</li>
+        <li><b>Long period</b> — the sequence should not repeat for as long as possible.</li>
+      </ul>
+      <div class="def"><span class="lbl">Seed secrecy</span> For cryptographic PRNGs (CSPRNGs), the seed must be secret and unpredictable; otherwise the whole stream is exposed.</div>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Key Properties</div><div class="subbody">
+      <div class="formula"><span class="lbl">General PRNG form</span> X<sub>n+1</sub> = f(X<sub>n</sub>), &nbsp; output = g(X<sub>n</sub>)</div>
+      <div class="keypt"><span class="lbl">Period</span> Because state is finite, every PRNG eventually cycles — a good PRNG maximises the <b>period</b> before repetition.</div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">What is a seed? Why must a PRNG have a long period?</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-und">Understand</span><span class="mk mk6">6</span></div><div class="qtext">List and explain the design principles of a good PRNG.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-eva">Evaluate</span><span class="mk mk6">6</span></div><div class="qtext">What extra property distinguishes a cryptographic PRNG from a general-purpose one?</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T21 PRNGs -->
+<article class="topic" id="t21">
+  <div class="topichead"><span class="num">21</span><h3>Pseudorandom Number Generators (Types)</h3><span class="chev">▶</span><input type="checkbox" data-k="t21"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">Two broad families of PRNG construction appear in the syllabus/Stallings:</p>
+      <ul>
+        <li><b>Algorithmic (arithmetic) PRNGs</b> — e.g. Linear Congruential Generator (next topic).</li>
+        <li><b>Cryptographic PRNGs</b> — built from strong crypto primitives:
+          <ul>
+            <li><b>Cyclic encryption</b> — encrypt a counter with a secret key.</li>
+            <li><b>ANSI X9.17 PRNG</b> — uses triple-DES with date-time seed; a standard secure generator.</li>
+            <li><b>Output feedback (OFB) mode</b> of a block cipher used as a keystream generator.</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="keypt"><span class="lbl">ANSI X9.17</span> Inputs: 64-bit date-time (DT) + secret seed V; uses 3DES with two keys; outputs a strong pseudorandom block and updates the seed. A common 6-mark "explain a secure PRNG" answer.</div>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Key Generators</div><div class="subbody">
+      <div class="formula"><span class="lbl">Cyclic encryption</span> Output<sub>i</sub> = E(K, counter<sub>i</sub>)</div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">Name two cryptographically secure PRNG constructions.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-und">Understand</span><span class="mk mk6">6</span></div><div class="qtext">Explain the ANSI X9.17 PRNG with its inputs and use of 3DES.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk6">6</span></div><div class="qtext">Show how a block cipher in OFB/counter mode produces a keystream for a stream cipher.</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T22 LCG -->
+<article class="topic" id="t22">
+  <div class="topichead"><span class="num">22</span><h3>Linear Congruential Generator (LCG)</h3><span class="chev">▶</span><input type="checkbox" data-k="t22"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">The <b>LCG</b> is the classic algorithmic PRNG. Each number is derived from the previous one by a multiply-add-mod recurrence.</p>
+      <div class="def"><span class="lbl">Parameters</span> modulus <b>m</b>, multiplier <b>a</b>, increment <b>c</b>, seed <b>X₀</b> — all non-negative integers with 0 &lt; m, a &lt; m, c &lt; m.</div>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Formula</div><div class="subbody">
+      <div class="formula lg"><span class="lbl">LCG recurrence</span> X<sub>n+1</sub> = (a · X<sub>n</sub> + c) mod m</div>
+      <div class="keypt"><span class="lbl">Full period conditions</span> An LCG has maximum period m when: (1) gcd(c,m)=1; (2) a−1 divisible by every prime factor of m; (3) a−1 divisible by 4 if m divisible by 4.</div>
+    </div></div>
+    <div class="sub"><div class="subhead ex"><span class="dot"></span>Worked Example</div><div class="subbody">
+      <div class="example">
+        <div class="extitle">a=5, c=3, m=16, X₀=7 — generate the sequence</div>
+        <div class="step"><span class="st">X₁.</span> (5×7+3) mod 16 = 38 mod 16 = <b>6</b>.</div>
+        <div class="step"><span class="st">X₂.</span> (5×6+3) mod 16 = 33 mod 16 = <b>1</b>.</div>
+        <div class="step"><span class="st">X₃.</span> (5×1+3) mod 16 = 8 mod 16 = <b>8</b>.</div>
+        <div class="step"><span class="st">X₄.</span> (5×8+3) mod 16 = 43 mod 16 = <b>11</b>.</div>
+        <div class="step"><span class="st">Sequence.</span> 7, 6, 1, 8, 11, … continue until it repeats to find the period.</div>
+      </div>
+      <div class="warn"><span class="lbl">Security note</span> LCGs are <b>not</b> cryptographically secure — given a few outputs, a,c,m can be solved for. Fine for simulation, unsafe for keys.</div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">Write the LCG recurrence and name its four parameters.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk6">6</span></div><div class="qtext">With a=7, c=0, m=32, X₀=1, generate the first six numbers.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk6">6</span></div><div class="qtext">For a=5,c=3,m=16,X₀=7 list the sequence and state its period.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-ana">Analyze</span><span class="mk mk10">10</span></div><div class="qtext">Explain the LCG, derive a sequence, state the full-period conditions, and analyse why LCGs are cryptographically insecure.</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T23 Block cipher modes -->
+<article class="topic" id="t23">
+  <div class="topichead"><span class="num">23</span><h3>Block Cipher Modes of Operation</h3><span class="chev">▶</span><input type="checkbox" data-k="t23"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead">A block cipher only encrypts one fixed block. <b>Modes of operation</b> define how to securely encrypt messages longer than one block. Five standard modes:</p>
+      <ul>
+        <li><b>ECB (Electronic Codebook)</b> — each block encrypted independently with the same key. Simple but <b>identical plaintext blocks → identical ciphertext</b> (leaks patterns). Weakest.</li>
+        <li><b>CBC (Cipher Block Chaining)</b> — each plaintext block XOR-ed with the <b>previous ciphertext block</b> before encryption; needs an <b>IV</b>. Hides patterns.</li>
+        <li><b>CFB (Cipher Feedback)</b> — turns a block cipher into a <b>self-synchronising stream cipher</b>; encrypts previous ciphertext then XORs with plaintext.</li>
+        <li><b>OFB (Output Feedback)</b> — like CFB but feeds back the cipher <b>output</b> (keystream), independent of plaintext; errors don't propagate.</li>
+        <li><b>CTR (Counter)</b> — encrypts an incrementing <b>counter</b> to make a keystream; fully parallelisable, random access.</li>
+      </ul>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Formulas per Mode</div><div class="subbody">
+      <div class="formula"><span class="lbl">ECB</span> C<sub>i</sub> = E(K, P<sub>i</sub>)</div>
+      <div class="formula"><span class="lbl">CBC</span> C<sub>i</sub> = E(K, P<sub>i</sub> ⊕ C<sub>i−1</sub>), &nbsp; C<sub>0</sub>=IV</div>
+      <div class="formula"><span class="lbl">CFB</span> C<sub>i</sub> = P<sub>i</sub> ⊕ E(K, C<sub>i−1</sub>)</div>
+      <div class="formula"><span class="lbl">OFB</span> O<sub>i</sub>=E(K,O<sub>i−1</sub>), &nbsp; C<sub>i</sub> = P<sub>i</sub> ⊕ O<sub>i</sub></div>
+      <div class="formula"><span class="lbl">CTR</span> C<sub>i</sub> = P<sub>i</sub> ⊕ E(K, counter<sub>i</sub>)</div>
+    </div></div>
+    <div class="sub"><div class="subhead ex"><span class="dot"></span>Compare Table</div><div class="subbody">
+      <table class="g"><tr><th>Mode</th><th>IV?</th><th>Parallel enc?</th><th>Pattern hiding</th><th>Error propagation</th></tr>
+      <tr><td>ECB</td><td>No</td><td>Yes</td><td>Poor</td><td>1 block</td></tr>
+      <tr><td>CBC</td><td>Yes</td><td>No</td><td>Good</td><td>2 blocks</td></tr>
+      <tr><td>CFB</td><td>Yes</td><td>No</td><td>Good</td><td>Several</td></tr>
+      <tr><td>OFB</td><td>Yes</td><td>No</td><td>Good</td><td>1 bit</td></tr>
+      <tr><td>CTR</td><td>Nonce</td><td>Yes</td><td>Good</td><td>1 bit</td></tr></table>
+      <div class="keypt"><span class="lbl">Exam favourite</span> "Why is ECB insecure?" → identical blocks encrypt identically, revealing structure (the classic encrypted-image demo).</div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">List the five block cipher modes of operation.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-und">Understand</span><span class="mk mk6">6</span></div><div class="qtext">Explain CBC mode with encryption/decryption equations and the role of the IV.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-ana">Analyze</span><span class="mk mk6">6</span></div><div class="qtext">Why is ECB unsuitable for large or structured data? Contrast with CBC.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-eva">Evaluate</span><span class="mk mk10">10</span></div><div class="qtext">Describe all five modes with diagrams/equations and evaluate them on parallelism, error propagation, and security.</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T24 DES -->
+<article class="topic" id="t24">
+  <div class="topichead"><span class="num">24</span><h3>Data Encryption Standard (DES)</h3><span class="chev">▶</span><input type="checkbox" data-k="t24"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead"><b>DES</b> is a symmetric <b>block cipher</b> using the <b>Feistel structure</b>. It encrypts <b>64-bit blocks</b> with a <b>56-bit effective key</b> (64 bits with 8 parity) over <b>16 rounds</b>.</p>
+      <div class="def"><span class="lbl">Structure</span> Initial Permutation (IP) → 16 Feistel rounds (each with a 48-bit subkey) → 32-bit swap → Inverse Initial Permutation (IP⁻¹).</div>
+      <p><b>Feistel round function F</b>: Expansion (32→48) → XOR round key → 8 S-boxes (48→32) → Permutation P.</p>
+      <p><b>Key schedule</b>: 56-bit key → PC-1 → split into two 28-bit halves → circular left shifts each round → PC-2 → 48-bit subkey.</p>
+      <div class="def"><span class="lbl">Feistel property</span> The same structure does encryption and decryption — decryption applies the subkeys in reverse order (K16…K1).</div>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>Key Numbers & Formula</div><div class="subbody">
+      <div class="formula"><span class="lbl">DES parameters</span> 64-bit block · 56-bit key · 16 rounds · 48-bit subkeys</div>
+      <div class="formula lg"><span class="lbl">Feistel round</span> L<sub>i</sub> = R<sub>i−1</sub><br>R<sub>i</sub> = L<sub>i−1</sub> ⊕ F(R<sub>i−1</sub>, K<sub>i</sub>)</div>
+      <div class="warn"><span class="lbl">Weakness</span> 56-bit key is too small — brute-forced in practice. Fixed by <b>3DES</b> (effective 112/168-bit) and superseded by <b>AES</b>.</div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">State DES block size, key size, and number of rounds.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-und">Understand</span><span class="mk mk6">6</span></div><div class="qtext">Explain the Feistel round function of DES (E, XOR, S-box, P).</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-und">Understand</span><span class="mk mk6">6</span></div><div class="qtext">Describe the DES key schedule (PC-1, shifts, PC-2).</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-ana">Analyze</span><span class="mk mk10">10</span></div><div class="qtext">Explain the full DES encryption structure with a diagram, the round function, and why decryption reuses the same structure; discuss the key-size weakness and 3DES fix.</div></div>
+    </div></div>
+  </div>
+</article>
+
+<!-- T25 S-DES -->
+<article class="topic" id="t25">
+  <div class="topichead"><span class="num">25</span><h3>S-DES (Simplified DES) — Full Worked Problem</h3><span class="chev">▶</span><input type="checkbox" data-k="t25"></div>
+  <div class="topicbody">
+    <div class="sub"><div class="subhead exp"><span class="dot"></span>Explanation</div><div class="subbody">
+      <p class="lead"><b>S-DES</b> is the teaching version of DES: <b>8-bit plaintext</b>, <b>10-bit key</b>, <b>2 rounds</b>, two 8-bit subkeys. It exercises the same ideas — permutation, XOR, S-box substitution, swap — at a size you can compute by hand.</p>
+      <table class="g"><tr><th>Property</th><th>Value</th></tr><tr><td>Plaintext / Ciphertext</td><td>8 bits</td></tr><tr><td>Key</td><td>10 bits</td></tr><tr><td>Subkeys</td><td>K1, K2 (8 bits each)</td></tr><tr><td>Rounds</td><td>2</td></tr><tr><td>S-boxes</td><td>S0, S1</td></tr></table>
+    </div></div>
+    <div class="sub"><div class="subhead form"><span class="dot"></span>The Two Golden Sequences</div><div class="subbody">
+      <div class="formula"><span class="lbl">Key schedule</span> P10 → LS-1 → P8 = K1 → LS-2 → P8 = K2</div>
+      <div class="formula"><span class="lbl">Encryption</span> IP → Round1(K1) → SW → Round2(K2) → IP⁻¹</div>
+      <div class="formula"><span class="lbl">Round function</span> EP → XOR key → S0/S1 → P4 → XOR left</div>
+      <div class="formula lg"><span class="lbl">Feistel core</span> L<sub>new</sub> = L ⊕ F(R,K), &nbsp; R<sub>new</sub> = R</div>
+    </div></div>
+    <div class="sub"><div class="subhead ex"><span class="dot"></span>Complete Worked Example (from your notes)</div><div class="subbody">
+      <div class="example">
+        <div class="extitle">Given</div>
+        <p class="mono">Key=1010000010 · PT=10101010 · P10=3 5 2 7 4 10 1 9 8 6 · P8=6 3 7 4 8 5 10 9 · IP=2 6 3 1 4 8 5 7 · IP⁻¹=4 1 3 5 7 2 8 6 · EP=4 1 2 3 2 3 4 1 · P4=2 4 3 1</p>
+        <div class="extitle">Key Generation</div>
+        <div class="step"><span class="st">P10 on key.</span> 1010000010 → 1000001100 → halves 10000 | 01100.</div>
+        <div class="step"><span class="st">LS-1 each half.</span> 00001 | 11000 → 0000111000.</div>
+        <div class="step"><span class="st">P8 → K1.</span> = <b>10100100</b>.</div>
+        <div class="step"><span class="st">LS-2 from the LS-1 halves.</span> 00001→00100, 11000→00011 → 0010000011.</div>
+        <div class="step"><span class="st">P8 → K2.</span> = <b>01000011</b>.</div>
+        <div class="extitle">Encryption</div>
+        <div class="step"><span class="st">IP on PT.</span> 10101010 → 00110011 → L0=0011, R0=0011.</div>
+        <div class="step"><span class="st">Round 1 — EP(R0).</span> 0011 → 10010110.</div>
+        <div class="step"><span class="st">XOR K1.</span> 10010110 ⊕ 10100100 = 00110010 → 0011 | 0010.</div>
+        <div class="step"><span class="st">S0(0011).</span> row 01=1, col 01=1 → value 2 → <b>10</b>. &nbsp; <span class="st">S1(0010).</span> row 00=0, col 01=1 → 1 → <b>01</b>.</div>
+        <div class="step"><span class="st">Combine + P4.</span> 1001 → P4 → 0101.</div>
+        <div class="step"><span class="st">XOR L0.</span> 0011 ⊕ 0101 = 0110. R unchanged = 0011 → 0110 | 0011.</div>
+        <div class="step"><span class="st">Swap.</span> → 0011 | 0110.</div>
+        <div class="step"><span class="st">Round 2 — EP(0110).</span> = 00111100. <span class="st">XOR K2</span> 01000011 → 01111111 → 0111 | 1111.</div>
+        <div class="step"><span class="st">S0(0111).</span> row 01=1, col 11=3 → 0 → <b>00</b>. &nbsp; <span class="st">S1(1111).</span> row 11=3, col 11=3 → 3 → <b>11</b>.</div>
+        <div class="step"><span class="st">Combine + P4.</span> 0011 → P4 → 0110.</div>
+        <div class="step"><span class="st">XOR L.</span> 0011 ⊕ 0110 = 0101. R = 0110 → 0101 | 0110 (NO swap after round 2).</div>
+        <div class="step"><span class="st">IP⁻¹ on 01010110.</span> → <b>10001101</b>.</div>
+        <div class="extitle">Final Answer</div>
+        <div class="step"><span class="st">K1=10100100 · K2=01000011 · Ciphertext = </span><b>10001101</b>.</div>
+      </div>
+      <div class="warn"><span class="lbl">Top exam traps</span> Generate K2 from the <b>LS-1 halves</b> (not the original key) · S-box row = <b>first+last</b> bit, col = <b>middle two</b> · <b>Swap after round 1 only</b>, never after round 2 · Don't forget <b>IP⁻¹</b>.</div>
+    </div></div>
+    <div class="sub"><div class="subhead bloom"><span class="dot"></span>Bloom's Practice Questions</div><div class="subbody">
+      <div class="q"><div class="qtop"><span class="bloom b-rem">Remember</span><span class="mk mk3">3</span></div><div class="qtext">State the block size, key size, and number of rounds of S-DES.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-und">Understand</span><span class="mk mk6">6</span></div><div class="qtext">Explain S-DES key generation (P10, LS, P8) producing K1 and K2.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk6">6</span></div><div class="qtext">Given the round function components, compute one round of S-DES for a given R and subkey.</div></div>
+      <div class="q"><div class="qtop"><span class="bloom b-app">Apply</span><span class="mk mk10">10</span></div><div class="qtext">Full problem: with Key=1010000010, PT=10101010 and the given tables, derive K1, K2 and the ciphertext, showing every step.</div><div class="hint">This is the exact 10-mark format — reproduce both golden sequences and every intermediate value.</div></div>
+    </div></div>
+  </div>
+</article>
+</section>
+
+<!-- ============ CHEATSHEET ============ -->
+<section id="cheatsheet">
+  <div class="cshead">
+    <h2>★ Last-Minute Cheatsheet — All Cipher Formulas</h2>
+    <p>Everything you need in the final 10 minutes. Encryption · Decryption · key facts.</p>
+  </div>
+  <div class="csbody">
+    <div class="csgrid">
+      <div class="cscard"><h4>Caesar</h4><div class="cf">C = (P + k) mod 26</div><div class="cf">P = (C − k) mod 26</div><p class="printnote">25 keys · brute-forceable.</p></div>
+      <div class="cscard"><h4>Monoalphabetic</h4><div class="cf">Fixed permutation of 26 letters</div><p class="printnote">Key space 26! · broken by frequency analysis.</p></div>
+      <div class="cscard"><h4>Playfair</h4><div class="cf">5×5 matrix · digrams</div><p class="printnote">Row→right · Col→down · Rectangle→swap columns. I/J share a cell.</p></div>
+      <div class="cscard"><h4>Vigenère</h4><div class="cf">C<sub>i</sub> = (P<sub>i</sub> + K<sub>i</sub>) mod 26</div><div class="cf">P<sub>i</sub> = (C<sub>i</sub> − K<sub>i</sub>) mod 26</div><p class="printnote">Polyalphabetic · repeating keyword.</p></div>
+      <div class="cscard"><h4>Hill</h4><div class="cf">C = K·P mod 26</div><div class="cf">P = K⁻¹·C mod 26</div><div class="cf">K⁻¹ = (detK)⁻¹[d −b; −c a]</div><p class="printnote">Needs gcd(detK,26)=1.</p></div>
+      <div class="cscard"><h4>Vernam</h4><div class="cf">C = P ⊕ K</div><div class="cf">P = C ⊕ K</div><p class="printnote">X ⊕ K ⊕ K = X.</p></div>
+      <div class="cscard"><h4>One-Time Pad</h4><div class="cf">C = P ⊕ K (perfect secrecy)</div><p class="printnote">Random + len=msg + never reused + secret.</p></div>
+      <div class="cscard"><h4>Rail Fence / Transposition</h4><div class="cf">Reorder positions, keep letters</div><p class="printnote">Zig-zag over rails, read row by row.</p></div>
+      <div class="cscard"><h4>Book Cipher</h4><div class="cf">Coord = Page : Line : Word [: Char]</div><p class="printnote">Key = shared book + edition.</p></div>
+      <div class="cscard"><h4>Fermat</h4><div class="cf">a<sup>p−1</sup> ≡ 1 (mod p)</div><div class="cf">a<sup>p</sup> ≡ a (mod p)</div></div>
+      <div class="cscard"><h4>Euler</h4><div class="cf">a<sup>φ(n)</sup> ≡ 1 (mod n)</div><div class="cf">φ(pq) = (p−1)(q−1)</div></div>
+      <div class="cscard"><h4>Euclid / Inverse</h4><div class="cf">gcd(a,b)=gcd(b, a mod b)</div><div class="cf">ax + ny = 1 → x = a⁻¹ mod n</div></div>
+      <div class="cscard"><h4>LCG</h4><div class="cf">X<sub>n+1</sub> = (a·X<sub>n</sub> + c) mod m</div><p class="printnote">Not crypto-secure.</p></div>
+      <div class="cscard"><h4>Block Modes</h4><div class="cf">CBC: C<sub>i</sub>=E(K,P<sub>i</sub>⊕C<sub>i−1</sub>)</div><div class="cf">CTR: C<sub>i</sub>=P<sub>i</sub>⊕E(K,ctr<sub>i</sub>)</div><p class="printnote">ECB leaks patterns.</p></div>
+      <div class="cscard"><h4>DES</h4><div class="cf">64-bit block · 56-bit key · 16 rounds</div><div class="cf">L<sub>i</sub>=R<sub>i−1</sub>; R<sub>i</sub>=L<sub>i−1</sub>⊕F(R<sub>i−1</sub>,K<sub>i</sub>)</div></div>
+      <div class="cscard"><h4>S-DES</h4><div class="cf">Keys: P10→LS1→P8=K1→LS2→P8=K2</div><div class="cf">Enc: IP→R1(K1)→SW→R2(K2)→IP⁻¹</div><div class="cf">Round: EP→⊕K→S0/S1→P4→⊕L</div></div>
+    </div>
+    <div class="cscard" style="margin-top:16px;"><h4>Letter ↔ Number (A=0 … Z=25)</h4>
+      <p class="mono" style="font-size:13px;line-height:1.9;">A0 B1 C2 D3 E4 F5 G6 H7 I8 J9 K10 L11 M12 N13 O14 P15 Q16 R17 S18 T19 U20 V21 W22 X23 Y24 Z25</p>
+      <p class="printnote">Negative mod 26: −1→25, −2→24, −3→23, −4→22, −5→21 (add 26).</p>
+    </div>
+  </div>
+</section>
+
+<p class="printnote" style="margin-top:30px;text-align:center;">End of deck · 25 topics · Units 1 & 2 · Best of luck in the exam.</p>
+
+</main>
+</div>
+<button class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<script>
+(function(){
+  // ---- Topic collapse ----
+  document.querySelectorAll('article.topic > .topichead').forEach(function(h){
+    h.addEventListener('click',function(e){
+      if(e.target.tagName==='INPUT') return; // don't toggle when clicking checkbox
+      h.parentElement.classList.toggle('open');
+    });
+  });
+  // ---- Progress tracker with localStorage ----
+  var boxes = document.querySelectorAll('input[type=checkbox][data-k]');
+  var total = boxes.length;
+  var KEY='cryptoDeckProgress';
+  var saved={};
+  try{ saved=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ saved={}; }
+  function refresh(){
+    var done=0;
+    boxes.forEach(function(b){ if(b.checked) done++; });
+    var pct = total? Math.round(done/total*100):0;
+    document.getElementById('pbar').style.width=pct+'%';
+    document.getElementById('ptext').textContent=done+' / '+total+' revised';
+  }
+  boxes.forEach(function(b){
+    if(saved[b.dataset.k]) b.checked=true;
+    b.addEventListener('change',function(){
+      saved[b.dataset.k]=b.checked;
+      try{ localStorage.setItem(KEY,JSON.stringify(saved)); }catch(e){}
+      refresh();
+    });
+  });
+  refresh();
+
+  // ---- Smooth active-link highlight on scroll ----
+  var links = document.querySelectorAll('nav.side a[href^="#"]');
+  var map={};
+  links.forEach(function(l){ map[l.getAttribute('href').slice(1)]=l; });
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(l){ l.style.background=''; l.style.borderLeftColor='transparent'; });
+        var l = map[en.target.id];
+        if(l){ l.style.background='#eee7d8'; l.style.borderLeftColor='var(--accent)'; }
+      }
+    });
+  },{rootMargin:'-10% 0px -80% 0px'});
+  document.querySelectorAll('article.topic, #cheatsheet').forEach(function(a){ obs.observe(a); });
+
+  // ---- Clicking a nav link opens that topic ----
+  links.forEach(function(l){
+    l.addEventListener('click',function(){
+      var id=l.getAttribute('href').slice(1);
+      var el=document.getElementById(id);
+      if(el&&el.classList.contains('topic')) el.classList.add('open');
+    });
+  });
+})();
+</script>
+</body>
+</html>
