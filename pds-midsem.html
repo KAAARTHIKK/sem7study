@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDS Mid-Sem · Chapters 1 & 2</title>
+<style>
+  :root{
+    --bg:#0f1419;
+    --panel:#161c24;
+    --panel-2:#1c242e;
+    --ink:#e8edf2;
+    --ink-dim:#9fb0c0;
+    --ink-faint:#6b7d8f;
+    --line:#2a3540;
+    --line-soft:#212a34;
+    --u1:#5eb0ef;      /* sub-unit 1 signal */
+    --u2:#c48bff;      /* sub-unit 2 signal */
+    --hi:#ffd66b;      /* highlight / formula */
+    --hi-soft:#3a3320;
+    --warn:#ff9d5c;    /* syllabus-only flag */
+    --warn-soft:#33241a;
+    --ok:#6be59a;
+    --mono:"SFMono-Regular",ui-monospace,"JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+
+  /* ---------- Layout ---------- */
+  .shell{display:grid;grid-template-columns:288px 1fr;min-height:100vh}
+  nav.side{
+    position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;
+    background:var(--panel);border-right:1px solid var(--line);
+    padding:26px 20px 60px;
+  }
+  main{max-width:920px;margin:0 auto;padding:48px 40px 120px;width:100%}
+
+  /* ---------- Sidebar ---------- */
+  .brand{font-family:var(--mono);font-size:13px;letter-spacing:.5px;color:var(--ink-dim);margin-bottom:2px}
+  .brand b{color:var(--ink)}
+  .course{font-size:12px;color:var(--ink-faint);margin-bottom:22px;font-family:var(--mono)}
+  .nav-grp{margin-bottom:20px}
+  .nav-grp > .lbl{
+    display:flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--ink-faint);margin:0 0 10px;
+  }
+  .dot{width:8px;height:8px;border-radius:2px;flex:none}
+  .dot.u1{background:var(--u1)} .dot.u2{background:var(--u2)}
+  nav ol{list-style:none;margin:0;padding:0;counter-reset:t}
+  nav ol li a{
+    display:flex;gap:9px;text-decoration:none;color:var(--ink-dim);
+    font-size:13.5px;padding:5px 8px;border-radius:6px;line-height:1.35;
+    border-left:2px solid transparent;transition:.12s;
+  }
+  nav ol li a:hover{background:var(--panel-2);color:var(--ink)}
+  nav ol li a .n{font-family:var(--mono);color:var(--ink-faint);flex:none;font-size:12px;padding-top:1px}
+  nav ol li a.u1.active{border-left-color:var(--u1);color:#fff;background:var(--panel-2)}
+  nav ol li a.u2.active{border-left-color:var(--u2);color:#fff;background:var(--panel-2)}
+  nav ol li a.syl .n{color:var(--warn)}
+
+  /* ---------- Hero ---------- */
+  .hero{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:14px}
+  .hero h1{font-size:34px;line-height:1.15;margin:0 0 12px;letter-spacing:-.5px;font-weight:750}
+  .hero p{color:var(--ink-dim);margin:0 0 20px;max-width:70ch}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{
+    font-family:var(--mono);font-size:12px;padding:6px 11px;border-radius:6px;
+    background:var(--panel);border:1px solid var(--line);color:var(--ink-dim);
+  }
+  .chip b{color:var(--ink)}
+  .chip.u1{border-color:#294a63;color:#bfe0fb} .chip.u1 b{color:var(--u1)}
+  .chip.u2{border-color:#463063;color:#e3ccff} .chip.u2 b{color:var(--u2)}
+
+  /* Bloom legend */
+  .legend{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:26px 0 8px;
+  }
+  .legend .cell{background:var(--panel);padding:12px 14px}
+  .legend .m{font-family:var(--mono);font-size:20px;font-weight:700}
+  .legend .m.m3{color:var(--ink-dim)} .legend .m.m6{color:var(--u1)} .legend .m.m10{color:var(--hi)}
+  .legend .lv{font-size:12px;color:var(--ink-faint);margin-top:2px}
+
+  /* ---------- Unit banners ---------- */
+  .unit-band{
+    margin:60px 0 30px;padding:20px 22px;border-radius:12px;
+    border:1px solid var(--line);position:relative;overflow:hidden;
+  }
+  .unit-band.u1{background:linear-gradient(100deg,#12222f,#141a22);border-color:#25455e}
+  .unit-band.u2{background:linear-gradient(100deg,#1f1630,#171420);border-color:#3d2b57}
+  .unit-band .k{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+  .unit-band.u1 .k{color:var(--u1)} .unit-band.u2 .k{color:var(--u2)}
+  .unit-band h2{margin:6px 0 4px;font-size:24px;letter-spacing:-.3px}
+  .unit-band p{margin:0;color:var(--ink-dim);font-size:14px}
+
+  /* ---------- Topic card ---------- */
+  .topic{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    margin:22px 0;overflow:hidden;
+  }
+  .topic > header{
+    display:flex;align-items:flex-start;gap:14px;padding:20px 22px 16px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .tnum{
+    font-family:var(--mono);font-size:13px;font-weight:700;flex:none;
+    width:34px;height:34px;border-radius:8px;display:grid;place-items:center;
+  }
+  .topic.u1 .tnum{background:#12293a;color:var(--u1);border:1px solid #295170}
+  .topic.u2 .tnum{background:#241735;color:var(--u2);border:1px solid #422f5f}
+  .topic > header h3{margin:0;font-size:19px;letter-spacing:-.2px;flex:1}
+  .flag{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;
+    padding:4px 8px;border-radius:5px;flex:none;font-weight:600;margin-top:2px;
+  }
+  .flag.high{background:var(--hi-soft);color:var(--hi);border:1px solid #5c4d22}
+  .flag.syl{background:var(--warn-soft);color:var(--warn);border:1px solid #5c3f22}
+  .tbody{padding:20px 22px 24px}
+
+  h4.blk{
+    font-family:var(--mono);font-size:12px;letter-spacing:1.2px;text-transform:uppercase;
+    color:var(--ink-faint);margin:24px 0 10px;display:flex;align-items:center;gap:8px;
+  }
+  h4.blk:first-child{margin-top:0}
+  h4.blk::before{content:"";width:14px;height:2px;background:var(--line);flex:none}
+  p.body{margin:0 0 12px;color:#d3dde6}
+  .lead{color:#d3dde6}
+  ul.clean{margin:0 0 12px;padding-left:18px}
+  ul.clean li{margin:6px 0;color:#cdd8e2}
+  ul.clean li b{color:#fff}
+  .term{color:#fff;font-weight:600}
+  .subtle{color:var(--ink-dim)}
+
+  /* Definition / formula callouts — enlarged & highlighted */
+  .def{
+    border:1px solid #3a4653;border-left:3px solid var(--u1);
+    background:var(--panel-2);border-radius:8px;padding:14px 16px;margin:14px 0;
+  }
+  .def .dt{
+    font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;
+    color:var(--u1);margin-bottom:5px;
+  }
+  .topic.u2 .def{border-left-color:var(--u2)}
+  .topic.u2 .def .dt{color:var(--u2)}
+  .def .dd{font-size:15.5px;color:#eef3f7}
+  .def .dd b{color:#fff}
+
+  .formula{
+    border:1px solid #5c4d22;background:linear-gradient(180deg,#221d10,#1a1710);
+    border-radius:10px;padding:18px 20px;margin:16px 0;text-align:center;
+  }
+  .formula .fl{
+    font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--hi);margin-bottom:10px;
+  }
+  .formula .fx{
+    font-family:var(--mono);font-size:22px;font-weight:700;color:#fff;line-height:1.5;
+    letter-spacing:.3px;
+  }
+  .formula .fx small{color:var(--ink-dim);font-size:14px;font-weight:400}
+  .formula .fn{margin-top:10px;font-size:13px;color:var(--ink-dim)}
+  .formula .fn code{color:var(--hi);font-family:var(--mono)}
+
+  code.inl{font-family:var(--mono);background:var(--panel-2);padding:1px 6px;border-radius:4px;
+    font-size:13.5px;color:var(--hi);border:1px solid var(--line-soft)}
+
+  /* key-fact strip */
+  .keybar{
+    display:flex;gap:10px;align-items:flex-start;
+    background:#14202a;border:1px dashed #2f4a5e;border-radius:8px;
+    padding:12px 14px;margin:14px 0;
+  }
+  .topic.u2 .keybar{background:#1c1628;border-color:#443056}
+  .keybar .kk{font-family:var(--mono);font-size:16px;flex:none;line-height:1.2}
+  .keybar .kv{font-size:14px;color:#dbe4ec}
+  .keybar .kv b{color:#fff}
+
+  /* tables */
+  .tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:9px}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+  th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  thead th{background:var(--panel-2);color:var(--ink-dim);font-family:var(--mono);
+    font-size:11px;letter-spacing:.6px;text-transform:uppercase;font-weight:600}
+  tbody tr:last-child td{border-bottom:none}
+  td b{color:#fff} td code{font-family:var(--mono);color:var(--hi);font-size:12.5px}
+
+  /* Bloom breakdown block */
+  .bloom{
+    margin-top:22px;border-top:1px solid var(--line-soft);padding-top:6px;
+  }
+  .brow{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line-soft)}
+  .brow:last-child{border-bottom:none}
+  .bmark{
+    font-family:var(--mono);font-weight:700;font-size:15px;flex:none;
+    width:52px;height:30px;border-radius:6px;display:grid;place-items:center;
+  }
+  .bmark.m3{background:#20272f;color:var(--ink-dim);border:1px solid var(--line)}
+  .bmark.m6{background:#12293a;color:var(--u1);border:1px solid #295170}
+  .bmark.m10{background:var(--hi-soft);color:var(--hi);border:1px solid #5c4d22}
+  .bcontent{flex:1}
+  .blevel{font-family:var(--mono);font-size:11px;letter-spacing:.8px;text-transform:uppercase;
+    color:var(--ink-faint);margin-bottom:3px}
+  .bq{font-size:14px;color:#d7e0e9}
+  .bq + .bq{margin-top:7px;padding-top:7px;border-top:1px dotted var(--line-soft)}
+
+  /* ascii / diagram */
+  pre.ascii{
+    font-family:var(--mono);font-size:12px;line-height:1.45;color:#bcd0e0;
+    background:#0c1116;border:1px solid var(--line);border-radius:9px;
+    padding:14px 16px;overflow-x:auto;margin:14px 0;
+  }
+
+  /* worked example */
+  .worked{border:1px solid var(--line);border-radius:9px;background:#0f151b;margin:14px 0}
+  .worked .wh{font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;
+    color:var(--ok);padding:11px 15px;border-bottom:1px solid var(--line-soft)}
+  .worked .wb{padding:14px 16px;font-size:14px;color:#d7e0e9}
+  .worked .wb .step{margin:8px 0;padding-left:14px;border-left:2px solid var(--line)}
+  .worked .wb code{font-family:var(--mono);color:var(--hi)}
+  .worked .wr{margin-top:10px;padding:10px 12px;background:#132318;border:1px solid #234d31;
+    border-radius:6px;color:#cfeeda;font-family:var(--mono);font-size:13.5px}
+
+  .focus{
+    display:flex;gap:10px;background:#241a12;border:1px solid #5c3f22;border-radius:8px;
+    padding:12px 14px;margin:16px 0;font-size:13.5px;color:#f0d9c4;
+  }
+  .focus b{color:var(--warn)}
+
+  footer.end{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);
+    color:var(--ink-faint);font-size:13px;font-family:var(--mono)}
+
+  /* progress rail */
+  #rail{position:fixed;top:0;left:288px;right:0;height:2px;background:transparent;z-index:50}
+  #rail i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--u1),var(--u2))}
+
+  @media(max-width:900px){
+    .shell{grid-template-columns:1fr}
+    nav.side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    #rail{left:0}
+    main{padding:32px 20px 90px}
+    .legend{grid-template-columns:repeat(2,1fr)}
+    .hero h1{font-size:27px}
+  }
+</style>
+</head>
+<body>
+<div id="rail"><i></i></div>
+<div class="shell">
+
+<!-- ============ SIDEBAR ============ -->
+<nav class="side">
+  <div class="brand"><b>PDS</b> · Mid-Sem CAT-1</div>
+  <div class="course">23Z701 · Ch 1 + Ch 2</div>
+
+  <div class="nav-grp">
+    <div class="lbl"><span class="dot u1"></span>Sub-Unit 1 · Parallel Computing</div>
+    <ol>
+      <li><a class="u1" href="#t1"><span class="n">1</span>Flynn's Taxonomy &amp; Levels of Parallelism</a></li>
+      <li><a class="u1" href="#t2"><span class="n">2</span>Types of Parallel Computers</a></li>
+      <li><a class="u1" href="#t3"><span class="n">3</span>Characteristics of Parallel Systems</a></li>
+      <li><a class="u1" href="#t4"><span class="n">4</span>Parallel Computing Models (PRAM/BSP/LogP)</a></li>
+      <li><a class="u1" href="#t5"><span class="n">5</span>Interconnection Networks &amp; Switching</a></li>
+      <li><a class="u1" href="#t6"><span class="n">6</span>Dataflow &amp; Stream Processing</a></li>
+      <li><a class="u1" href="#t7"><span class="n">7</span>Parallel Algorithms &amp; Load Balancing</a></li>
+      <li><a class="u1 syl" href="#t8"><span class="n">8</span>MapReduce &amp; Spark</a></li>
+    </ol>
+  </div>
+
+  <div class="nav-grp">
+    <div class="lbl"><span class="dot u2"></span>Sub-Unit 2 · Parallel Architecture</div>
+    <ol>
+      <li><a class="u2" href="#t9"><span class="n">1</span>Shared Memory Paradigm &amp; Hierarchy</a></li>
+      <li><a class="u2" href="#t10"><span class="n">2</span>Cache Coherence &amp; MSI Protocol</a></li>
+      <li><a class="u2" href="#t11"><span class="n">3</span>Memory Consistency Models</a></li>
+      <li><a class="u2" href="#t12"><span class="n">4</span>Shared Memory vs Message Passing</a></li>
+      <li><a class="u2 syl" href="#t13"><span class="n">5</span>Routing &amp; Kafka</a></li>
+    </ol>
+  </div>
+</nav>
+
+<!-- ============ MAIN ============ -->
+<main>
+  <div class="hero" id="top">
+    <h1>Parallel &amp; Distributed Systems</h1>
+    <p>Mid-Sem CAT-1 revision reference for Chapters 1 &amp; 2. Every syllabus topic below is broken down concept-first, then tagged to the exact <b>3 / 6 / 6 / 10</b> question pattern via Bloom's levels. Formulas and definitions are boxed and enlarged — scan for the gold and blue blocks.</p>
+    <div class="meta-row">
+      <span class="chip">Total <b>50 marks</b></span>
+      <span class="chip u1">Sub-Unit 1 · <b>25</b></span>
+      <span class="chip u2">Sub-Unit 2 · <b>25</b></span>
+      <span class="chip">Pattern <b>3·6·6·10</b> per unit</span>
+    </div>
+
+    <div class="legend">
+      <div class="cell"><div class="m m3">3</div><div class="lv">Remember — define, list, state</div></div>
+      <div class="cell"><div class="m m6">6</div><div class="lv">Understand — explain, compare</div></div>
+      <div class="cell"><div class="m m6">6</div><div class="lv">Apply / Analyze — solve, trace</div></div>
+      <div class="cell"><div class="m m10">10</div><div class="lv">Evaluate / Create — justify, design</div></div>
+    </div>
+    <div class="focus"><span>⚑</span><div><b>Coverage note:</b> Topics 8 (MapReduce/Spark) and 13 (Routing/Kafka) are in your syllabus but were <b>not</b> in your teaching transcript. They're included here from standard course scope and flagged <span style="color:var(--warn)">SYLLABUS-ONLY</span> — cross-check these two against your actual PPTs, since exam depth may differ.</div></div>
+  </div>
+
+  <!-- ============================ SUB-UNIT 1 ============================ -->
+  <div class="unit-band u1">
+    <div class="k">Sub-Unit 1 · 25 marks</div>
+    <h2>Introduction to Parallel Computing</h2>
+    <p>Flynn's taxonomy · parallel computer types · system characteristics · computing models · interconnection networks · dataflow · parallel algorithms · MapReduce &amp; Spark</p>
+  </div>
+
+  <!-- ===== T1 ===== -->
+  <section class="topic u1" id="t1">
+    <header>
+      <div class="tnum">1</div>
+      <h3>Flynn's Taxonomy &amp; Levels of Parallelism</h3>
+      <span class="flag high">High-yield · 10</span>
+    </header>
+    <div class="tbody">
+      <h4 class="blk">Concept</h4>
+      <p class="body">A serial uniprocessor reads one instruction and acts on one datum at a time. To go faster we replicate processing components. In <b>1966 Michael Flynn</b> classified all architectures by how many <span class="term">instruction streams</span> and <span class="term">data streams</span> run concurrently. Everything builds on the <b>Von Neumann architecture</b> — Memory, Control Unit, ALU, I/O — with instructions and data stored together (stored-program).</p>
+
+      <div class="def">
+        <div class="dt">Core definitions</div>
+        <div class="dd"><b>Instruction stream</b> = sequence of instructions the CPU executes. <b>Data stream</b> = flow of operands between memory and processing units. Flynn crosses these two (single/multiple) into four classes.</div>
+      </div>
+
+      <div class="tbl"><table>
+        <thead><tr><th>Class</th><th>Meaning</th><th>Nature</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td><b>SISD</b></td><td>Single Instr, Single Data</td><td>Serial uniprocessor, deterministic</td><td>Single-core PC, old mainframes</td></tr>
+          <tr><td><b>SIMD</b></td><td>Single Instr, Multiple Data</td><td>Lockstep, one control unit → many PUs</td><td>GPUs, vector/array processors, ILLIAC IV</td></tr>
+          <tr><td><b>MISD</b></td><td>Multiple Instr, Single Data</td><td>Mostly theoretical, no real commercial HW</td><td>Fault-tolerant filters; debated: pipelines</td></tr>
+          <tr><td><b>MIMD</b></td><td>Multiple Instr, Multiple Data</td><td>Autonomous procs, sync or async</td><td>Multi-core CPUs, clusters, supercomputers</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4 class="blk">MIMD sub-classification</h4>
+      <p class="body">Split by <b>memory organization</b> (Global vs Distributed) × <b>communication</b> (Shared Variables vs Message Passing):</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Code</th><th>Memory</th><th>Comm.</th><th>Common name</th></tr></thead>
+        <tbody>
+          <tr><td><code>GMSV</code></td><td>Global</td><td>Shared vars</td><td>Shared-Memory Multiprocessor (SMP)</td></tr>
+          <tr><td><code>GMMP</code></td><td>Global</td><td>Msg passing</td><td>Rare in practice</td></tr>
+          <tr><td><code>DMSV</code></td><td>Distributed</td><td>Shared vars</td><td>Distributed Shared Memory (DSM)</td></tr>
+          <tr><td><code>DMMP</code></td><td>Distributed</td><td>Msg passing</td><td>Multicomputers / Clusters</td></tr>
+        </tbody>
+      </table></div>
+      <div class="keybar"><div class="kk">↳</div><div class="kv"><b>SPMD</b> (Single Program, Multiple Data) is a subset of MIMD: all processors run copies of the <b>same program asynchronously</b> on different data. Don't confuse with SIMD's synchronous lockstep.</div></div>
+
+      <h4 class="blk">Four levels of parallelism (grain: large → fine)</h4>
+      <ul class="clean">
+        <li><b>Task-level</b> (large grain) — distinct threads/processes on MIMD processors.</li>
+        <li><b>Data-level</b> (medium) — identical op on distinct data chunks, via SIMD.</li>
+        <li><b>Instruction-level (ILP)</b> (fine) — overlap independent instructions, e.g. pipelining.</li>
+        <li><b>Bit-level</b> (very fine) — wider words (32/64-bit) so all bits process in one cycle.</li>
+      </ul>
+
+      <div class="bloom">
+        <div class="brow"><div class="bmark m3">3</div><div class="bcontent"><div class="blevel">Remember</div>
+          <div class="bq">Define instruction stream vs data stream. / List the four Flynn classes. / Define SPMD. / Define pipelining &amp; a RAW hazard.</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Understand</div>
+          <div class="bq">Differentiate SIMD vs MIMD (control, sync, suitability, examples). / Explain the four levels of parallelism with examples.</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Apply / Analyze</div>
+          <div class="bq">Classify MIMD into GMSV/GMMP/DMSV/DMMP. / Why do GPUs use SIMD over MIMD for data parallelism?</div></div></div>
+        <div class="brow"><div class="bmark m10">10</div><div class="bcontent"><div class="blevel">Evaluate / Create</div>
+          <div class="bq"><b>Model 10-marker:</b> Explain Flynn's taxonomy with block diagrams for all four classes + MIMD sub-classification (GMSV…DMMP table) + the four levels of parallelism with examples. Critique why MISD is impractical and why MIMD dominates supercomputing.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== T2 ===== -->
+  <section class="topic u1" id="t2">
+    <header>
+      <div class="tnum">2</div>
+      <h3>Types of Parallel Computers</h3>
+      <span class="flag high">High-yield · 10</span>
+    </header>
+    <div class="tbody">
+      <h4 class="blk">Concept</h4>
+      <p class="body">MIMD machines split by <b>how memory is accessed</b>. <span class="term">Shared memory multiprocessors</span> share one global address space — any CPU reads/writes any location directly. <span class="term">Distributed memory multicomputers</span> give every CPU private memory; they communicate only by explicit messages over a network.</p>
+
+      <div class="def">
+        <div class="dt">UMA vs NUMA</div>
+        <div class="dd"><b>UMA / SMP</b> — every processor has identical access latency to main memory. <b>NUMA / DSM</b> — memory partitioned into local nodes per socket; local access fast, remote access across interconnect (Intel <b>QPI</b> / AMD <b>HyperTransport</b>) is slower.</div>
+      </div>
+      <div class="def">
+        <div class="dt">AMC — Asymmetric Multicore</div>
+        <div class="dd">Shared-memory design mixing <b>fast complex cores</b> + <b>simple efficient cores</b> on one chip (ARM big.LITTLE, Intel Quick-IA) to optimize <b>Amdahl's Law</b>: fast cores run serial code, simple cores run parallel code.</div>
+      </div>
+
+      <pre class="ascii">   UMA (SMP)                      NUMA (DSM)                  DISTRIBUTED (Cluster)
+ CPU CPU CPU CPU            [CPU|Local Mem]<=QPI=>[CPU|Local Mem]   [CPU|Mem]<=net=>[CPU|Mem]
+   |  |  |  |                 fast local, slow remote            no shared address space
+ == SHARED BUS ==                                               Send()/Receive() only
+   Main Memory</pre>
+
+      <div class="tbl"><table>
+        <thead><tr><th>Aspect</th><th>Shared Memory</th><th>Distributed Memory</th></tr></thead>
+        <tbody>
+          <tr><td>Address space</td><td>Single global</td><td>Disjoint private per node</td></tr>
+          <tr><td>Communication</td><td>Implicit via shared vars</td><td>Explicit <code>Send()/Receive()</code></td></tr>
+          <tr><td>Scalability</td><td>Low–moderate (bus contention, coherence)</td><td>Very high (1000s of nodes)</td></tr>
+          <tr><td>Programming</td><td>Easier</td><td>Harder (partition + manage msgs)</td></tr>
+          <tr><td>Standard</td><td><b>OpenMP</b> / Pthreads</td><td><b>MPI</b></td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="keybar"><div class="kk">⚙</div><div class="kv"><b>Modern hybrid:</b> supercomputers = clusters of multi-socket nodes. <b>OpenMP</b> handles threads inside a node (shared mem) + <b>MPI</b> handles messages between nodes.</div></div>
+
+      <div class="bloom">
+        <div class="brow"><div class="bmark m3">3</div><div class="bcontent"><div class="blevel">Remember</div>
+          <div class="bq">Define UMA and NUMA. / What is AMC? / List the 3 shared-memory paradigms. / OpenMP vs MPI libraries.</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Understand</div>
+          <div class="bq">Differentiate shared vs distributed memory. / How does AMC address Amdahl's Law? / Blocking vs non-blocking &amp; sync vs async primitives.</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Apply / Analyze</div>
+          <div class="bq">Why do shared-memory systems hit scalability limits vs multicomputers? / How does each paradigm emulate the other (mailboxes ↔ owner processes)?</div></div></div>
+        <div class="brow"><div class="bmark m10">10</div><div class="bcontent"><div class="blevel">Evaluate / Create</div>
+          <div class="bq"><b>Model 10-marker:</b> Compare shared vs distributed memory with UMA/NUMA/cluster diagrams, communication mechanisms, scalability limits, and justify hybrid OpenMP+MPI on modern clusters.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== T3 ===== -->
+  <section class="topic u1" id="t3">
+    <header>
+      <div class="tnum">3</div>
+      <h3>Characteristics of Parallel Systems</h3>
+      <span class="flag high">High-yield · 10</span>
+    </header>
+    <div class="tbody">
+      <h4 class="blk">Concept</h4>
+      <p class="body">Four metrics describe how tightly processors are bound and how efficiently they cooperate: <b>Coupling</b>, <b>Speedup</b>, <b>Concurrency</b>, <b>Granularity</b>.</p>
+
+      <div class="def">
+        <div class="dt">Coupling</div>
+        <div class="dd">Degree of interdependency/binding among modules. <b>Tightly coupled</b>: shared memory, common clock, low latency (SIMD/MISD, UMA/NUMA). <b>Loosely coupled</b>: private memory, no global clock, network msg passing (clusters, NOW, grids).</div>
+      </div>
+
+      <div class="formula">
+        <div class="fl">Speedup</div>
+        <div class="fx">S(n) = T(1) / T(n)</div>
+        <div class="fn"><code>T(1)</code> = 1-processor time · <code>T(n)</code> = n-processor time</div>
+      </div>
+
+      <div class="formula">
+        <div class="fl">Granularity</div>
+        <div class="fx">Granularity = Computation / Communication</div>
+        <div class="fn">high ratio → <code>coarse-grained</code> · low ratio → <code>fine-grained</code></div>
+      </div>
+
+      <div class="def">
+        <div class="dt">Concurrency</div>
+        <div class="dd">In distributed programs = ratio of <b>local (non-communication) operations</b> to <b>total operations</b> (including comm / shared-memory accesses).</div>
+      </div>
+
+      <div class="keybar"><div class="kk">⇄</div><div class="kv"><b>Matching rule:</b> fine-grained code needs <b>tightly coupled</b> hardware (low-latency shared memory); coarse-grained code suits <b>loosely coupled</b> clusters. Run fine-grained code over a high-latency WAN and communication overhead dominates runtime.</div></div>
+
+      <div class="bloom">
+        <div class="brow"><div class="bmark m3">3</div><div class="bcontent"><div class="blevel">Remember</div>
+          <div class="bq">Define coupling. / Define granularity. / Write the speedup formula S(n)=T(1)/T(n).</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Understand</div>
+          <div class="bq">Differentiate tightly vs loosely coupled. / Explain how granularity dictates choice of parallel hardware.</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Apply / Analyze</div>
+          <div class="bq">Analyze impact of network latency on fine-grained code on loosely coupled systems. / Compute a concurrency ratio from a program trace.</div></div></div>
+        <div class="brow"><div class="bmark m10">10</div><div class="bcontent"><div class="blevel">Evaluate / Create</div>
+          <div class="bq"><b>Model 10-marker:</b> Explain all four characteristics with formulas, then critique the trade-offs among coupling, granularity, and communication overhead — how hardware coupling caps achievable speedup.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== T4 ===== -->
+  <section class="topic u1" id="t4">
+    <header>
+      <div class="tnum">4</div>
+      <h3>Parallel Computing Models — RAM · PRAM · BSP · LogP</h3>
+      <span class="flag high">High-yield · 10</span>
+    </header>
+    <div class="tbody">
+      <h4 class="blk">Concept</h4>
+      <p class="body">A computing model is a hardware-independent blueprint for reasoning about algorithms. <b>RAM</b> = ideal sequential machine (1 op / unit time). <b>PRAM</b> = ideal parallel machine: <i>p</i> synchronous processors share one memory, any location in O(1). Because PRAM ignores real wires/caches, bridging models <b>BSP</b> and <b>LogP</b> add realism.</p>
+
+      <div class="def">
+        <div class="dt">PRAM memory-access variants (weakest → strongest)</div>
+        <div class="dd"><b>EREW</b> (excl read, excl write) → <b>CREW</b> (concurrent read, excl write) → <b>ERCW</b> → <b>CRCW</b> (concurrent read + concurrent write, strongest).</div>
+      </div>
+      <div class="keybar"><div class="kk">✱</div><div class="kv"><b>CRCW write-conflict rules:</b> <b>Common</b> (all must write same value) · <b>Arbitrary</b> (random winner) · <b>Priority</b> (highest-priority proc wins) · <b>Combining</b> (values combined, e.g. summed).</div></div>
+
+      <h4 class="blk">BSP — Bulk Synchronous Parallel</h4>
+      <p class="body">Executes in <b>supersteps</b>: (1) local computation → (2) communication via an <b>h-relation</b> → (3) global <b>barrier synchronization</b>.</p>
+      <div class="formula">
+        <div class="fl">BSP superstep time</div>
+        <div class="fx">T<sub>BSP</sub> = max(w) + g·h + l</div>
+        <div class="fn"><code>w</code> local work · <code>h</code> max msgs · <code>g</code> gap/word · <code>l</code> barrier latency · <code>p</code> procs</div>
+      </div>
+
+      <h4 class="blk">LogP</h4>
+      <p class="body">Asynchronous distributed model — no barrier. Four params: <b>L</b> latency · <b>o</b> overhead (CPU busy per msg) · <b>g</b> gap between msgs · <b>P</b> processors.</p>
+      <div class="formula">
+        <div class="fl">LogP — time to send m messages</div>
+        <div class="fx">T<sub>LogP</sub> = L + 2o + (m − 1)·g</div>
+      </div>
+
+      <div class="worked">
+        <div class="wh">Worked · compare BSP vs LogP</div>
+        <div class="wb">
+          <div>Given P=5, w=60, h=m=20. BSP: g=3, l=12. LogP: L=10, o=2, g=3.</div>
+          <div class="step">BSP = <code>60 + (3×20) + 12 = 60 + 60 + 12 = 132</code></div>
+          <div class="step">LogP = <code>10 + 2(2) + (20−1)×3 = 10 + 4 + 57 = 71</code></div>
+          <div class="wr">BSP (132) &gt; LogP (71): BSP pays the barrier penalty l and buffers all messages to the superstep boundary; LogP models asynchronous pipelined delivery.</div>
+        </div>
+      </div>
+
+      <h4 class="blk">Why PRAM is unrealistic</h4>
+      <ul class="clean">
+        <li>Unit-time memory access ignores wire delay &amp; distance.</li>
+        <li>No cache hierarchy (no L1/L2/L3, no locality).</li>
+        <li>Assumes a strict global clock (no drift).</li>
+        <li>Ignores bus/network contention.</li>
+      </ul>
+
+      <div class="bloom">
+        <div class="brow"><div class="bmark m3">3</div><div class="bcontent"><div class="blevel">Remember</div>
+          <div class="bq">Define PRAM + list its 4 variants. / List the 4 CRCW schemes. / Define BSP params (p,w,h,g,l). / Define LogP params (L,o,g,P).</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Understand</div>
+          <div class="bq">Why is PRAM unrealistic? / Differentiate BSP vs LogP (sync, granularity, parameters).</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Apply / Analyze</div>
+          <div class="bq"><b>Numericals:</b> compute BSP superstep time; compute LogP time for m messages. Expect a "solve both and explain the difference" question.</div></div></div>
+        <div class="brow"><div class="bmark m10">10</div><div class="bcontent"><div class="blevel">Evaluate / Create</div>
+          <div class="bq"><b>Model 10-marker:</b> Compare theoretical (RAM/PRAM + variants) vs practical (BSP/LogP) models — definitions, formulas, PRAM limitations, and a worked BSP + LogP numerical with analytical conclusion.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== T5 ===== -->
+  <section class="topic u1" id="t5">
+    <header>
+      <div class="tnum">5</div>
+      <h3>Interconnection Networks &amp; Switching</h3>
+      <span class="flag high">High-yield · 10</span>
+    </header>
+    <div class="tbody">
+      <h4 class="blk">Concept</h4>
+      <p class="body">The interconnection network is the "highway system" linking processors/memory, modeled as graph <code class="inl">G=(V,E)</code>. <b>Topologies</b> define wiring layout; <b>switching strategies</b> define how data moves along it.</p>
+
+      <div class="def">
+        <div class="dt">Four topology parameters</div>
+        <div class="dd"><b>Diameter</b> — max hops on shortest path between any two nodes (↓ = lower latency). <b>Degree</b> — max links per node (↓ = simpler HW). <b>Bisection width</b> — min edges cut to split network in half (↑ = more bandwidth). <b>Cost</b> — total number of links.</div>
+      </div>
+
+      <p class="body"><b>Static</b> networks = fixed wiring (Linear, Mesh, Torus, Hypercube, CCC, Butterfly). <b>Dynamic</b> = switch-established on the fly (Bus, Crossbar, Multistage/Omega).</p>
+
+      <div class="tbl"><table>
+        <thead><tr><th>Topology</th><th>Diameter</th><th>Degree</th><th>Bisection</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr><td>Completely Connected</td><td>1</td><td>p−1</td><td>p²/4</td><td>p(p−1)/2</td></tr>
+          <tr><td>2D Mesh</td><td>2(√p−1)</td><td>4</td><td>√p</td><td>2(p−√p)</td></tr>
+          <tr><td>2D Torus</td><td>2⌊√p/2⌋</td><td>4</td><td>2√p</td><td>2p</td></tr>
+          <tr><td>k-D Hypercube</td><td>log₂p</td><td>log₂p</td><td>p/2</td><td>(p·log₂p)/2</td></tr>
+          <tr><td>CCC (k≥3)</td><td>O(log p)</td><td><b>3</b></td><td>p/2k</td><td>3p/2</td></tr>
+          <tr><td>Butterfly</td><td>2k</td><td>4</td><td>p/2k</td><td>2p</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="keybar"><div class="kk">◈</div><div class="kv"><b>Hypercube rule:</b> two nodes connect iff their binary addresses differ in <b>exactly one bit</b>. Degree grows as log₂p → impractical for large p. <b>CCC</b> fixes this by replacing each vertex with a k-node cycle → constant degree <b>3</b>, still O(log p) diameter.</div></div>
+
+      <h4 class="blk">Switching strategies</h4>
+      <ul class="clean">
+        <li><b>Circuit switching</b> — reserve full path end-to-end via probe before sending (like a phone call).</li>
+        <li><b>Store-and-Forward</b> — each switch buffers the <i>whole</i> packet before forwarding → high latency.</li>
+        <li><b>Cut-through / Wormhole</b> — forward as soon as header is parsed; wormhole splits packets into <b>flits</b>, buffering across preceding switches if blocked → minimal switch memory.</li>
+      </ul>
+      <div class="def">
+        <div class="dt">Flit vs Phit</div>
+        <div class="dd"><b>Flit</b> = flow-control unit (smallest unit the flow-control mechanism handles). <b>Phit</b> = physical unit transferred over a link in one clock cycle.</div>
+      </div>
+
+      <div class="worked">
+        <div class="wh">Worked · transport latency</div>
+        <div class="wb">
+          <div>1 MB file (10⁶ B), 1000 km, B=100 Mbps (12.5×10⁶ B/s), v=2×10⁸ m/s, overhead 10µs+5µs.</div>
+          <div class="step">Propagation = <code>10⁶ m / 2×10⁸ = 5 ms</code></div>
+          <div class="step">Transmission = <code>10⁶ / 12.5×10⁶ = 80 ms</code></div>
+          <div class="wr">Total ≈ 80 ms + 5 ms + 15 µs ≈ 85 ms · T(m)=T_overhead + d/v + m/B</div>
+        </div>
+      </div>
+
+      <div class="bloom">
+        <div class="brow"><div class="bmark m3">3</div><div class="bcontent"><div class="blevel">Remember</div>
+          <div class="bq">Define diameter, degree, bisection width. / Static vs dynamic networks. / Define flit &amp; phit. / State the hypercube connectivity rule.</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Understand</div>
+          <div class="bq">Why did the hypercube degree problem lead to CCC? / Compare store-and-forward vs cut-through vs circuit switching. / Explain butterfly structure.</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Apply / Analyze</div>
+          <div class="bq">Compare completely-connected vs 2D mesh (diameter/degree/cost). / Solve a message-transport latency numerical.</div></div></div>
+        <div class="brow"><div class="bmark m10">10</div><div class="bcontent"><div class="blevel">Evaluate / Create</div>
+          <div class="bq"><b>Model 10-marker:</b> Define all topology parameters, tabulate Mesh/Hypercube/CCC/Butterfly + Crossbar/MIN, cover Circuit/Store-Forward/Wormhole, and solve a packet-latency numerical.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== T6 ===== -->
+  <section class="topic u1" id="t6">
+    <header>
+      <div class="tnum">6</div>
+      <h3>Dataflow Model &amp; Stream Processing</h3>
+      <span class="flag high">High-yield · 10</span>
+    </header>
+    <div class="tbody">
+      <h4 class="blk">Concept</h4>
+      <p class="body">Von Neumann is <b>control-driven</b> — a program counter steps through instructions regardless of data readiness. <b>Dataflow</b> is <b>data-driven</b>: an instruction fires the instant all its input operands (tokens) arrive — no program counter. <b>Stream processors / GPUs</b> apply this to data-parallel workloads, explicitly staging data on-chip and overlapping compute with memory transfer.</p>
+
+      <div class="def">
+        <div class="dt">Dataflow Graph (DFG)</div>
+        <div class="dd">Directed graph: <b>nodes</b> = operations, <b>arcs</b> = data dependencies. Control operators: <b>Switch</b> (routes token to one output by control signal) and <b>Merge</b> (selects one input).</div>
+      </div>
+
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>Static Dataflow</th><th>Dynamic Dataflow</th></tr></thead>
+        <tbody>
+          <tr><td>Fire when</td><td>Input tokens present <b>AND output arcs empty</b></td><td>Input tokens with <b>matching tags</b> present</td></tr>
+          <tr><td>Mechanism</td><td>Acknowledgment flags (0/1)</td><td>Token tagging + tag-matching unit</td></tr>
+          <tr><td>Tokens/arc</td><td>One at a time</td><td>Multiple concurrent</td></tr>
+          <tr><td>Enables</td><td>Basic parallelism</td><td>Loop &amp; recursion parallelism</td></tr>
+        </tbody>
+      </table></div>
+
+      <h4 class="blk">Stream processing architecture</h4>
+      <ul class="clean">
+        <li><b>Scalar Unit</b> — top-level controller running stream-control programs.</li>
+        <li><b>Stream Unit</b> — runs compute kernels on clusters + manages bulk memory transfers.</li>
+        <li><b>Kernel</b> — small code block applied repeatedly across a stream, e.g. <code class="inl">C[i]=A[i]+B[i]</code>.</li>
+        <li>Storage hierarchy: <b>LRF</b> (local register files, nearest ALUs) → <b>SRF</b> (stream register files, on-chip staging) → <b>SLS</b> (stream load/store, bulk async DRAM transfers).</li>
+      </ul>
+
+      <div class="keybar"><div class="kk">⟳</div><div class="kv"><b>Steady-state execution:</b> stream processors drop caches for software-managed bulk moves. 3-step overlap — SLS loads chunk 2 while clusters compute chunk 1 and write back chunk 0 — fully hiding DRAM latency.</div></div>
+
+      <p class="body"><b>Parallel accelerators:</b> GPGPUs use <b>SIMD/SIMT</b> across Stream Multiprocessors (SMs); Intel Xeon Phi uses <b>MIMD</b>. Execution: Host→Device transfer over PCIe → kernel execution → Device→Host result (CUDA/OpenCL).</p>
+
+      <div class="bloom">
+        <div class="brow"><div class="bmark m3">3</div><div class="bcontent"><div class="blevel">Remember</div>
+          <div class="bq">Define DFG. / Define kernel. / Define SRF &amp; SLS. / List the 3 GPGPU execution steps.</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Understand</div>
+          <div class="bq">Control-driven vs data-driven execution. / Static vs dynamic node-firing semantics. / Describe the scalar/stream hierarchical control.</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Apply / Analyze</div>
+          <div class="bq">How do stream processors achieve steady-state without cache misses? / Explain Switch/Merge control operators. / Compare GPGPU (SIMD) vs Xeon Phi (MIMD).</div></div></div>
+        <div class="brow"><div class="bmark m10">10</div><div class="bcontent"><div class="blevel">Evaluate / Create</div>
+          <div class="bq"><b>Model 10-marker:</b> Contrast Von Neumann / Dataflow / Stream processors — node firing, storage hierarchy, latency hiding, and modern GPU accelerators.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== T7 ===== -->
+  <section class="topic u1" id="t7">
+    <header>
+      <div class="tnum">7</div>
+      <h3>Parallel Algorithms &amp; Load Balancing</h3>
+      <span class="flag high">High-yield · 10</span>
+    </header>
+    <div class="tbody">
+      <h4 class="blk">Concept</h4>
+      <p class="body">Three questions: which problems <i>can</i> be sped up? how do we divide work? how do we assign tasks so no processor idles?</p>
+
+      <div class="def">
+        <div class="dt">Nick's Class (NC)</div>
+        <div class="dd">Subset of P-class problems solvable in <b>polylogarithmic time O(log^k n)</b> using a <b>polynomial number of processors O(n^l)</b> on a PRAM — the "highly parallelizable" problems. <b>P-Complete</b> problems (e.g. Circuit Value) are inherently sequential and unlikely to be in NC.</div>
+      </div>
+
+      <h4 class="blk">Five types of parallelization</h4>
+      <ul class="clean">
+        <li><b>Functional (task)</b> — split into distinct heterogeneous tasks per processor.</li>
+        <li><b>Data</b> — partition data; identical op on each chunk (SIMD-style).</li>
+        <li><b>Recursive</b> — divide-and-conquer sub-problems (parallel quicksort/mergesort).</li>
+        <li><b>Exploratory</b> — search a state space in parallel (game trees, maze/pathfinding).</li>
+        <li><b>Speculative</b> — run multiple branch paths before the condition resolves; discard unused.</li>
+      </ul>
+
+      <div class="tbl"><table>
+        <thead><tr><th>Feature</th><th>Static Load Balancing</th><th>Dynamic Load Balancing</th></tr></thead>
+        <tbody>
+          <tr><td>Mapping</td><td>Compile-time, pre-execution</td><td>Runtime (work-stealing / task queues)</td></tr>
+          <tr><td>Overhead</td><td>Zero runtime overhead</td><td>Monitoring + migration overhead</td></tr>
+          <tr><td>Workload fit</td><td>Regular, predictable (dense matrix)</td><td>Irregular, non-deterministic (graphs)</td></tr>
+          <tr><td>Hardware</td><td>Homogeneous</td><td>Handles heterogeneous speeds</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="bloom">
+        <div class="brow"><div class="bmark m3">3</div><div class="bcontent"><div class="blevel">Remember</div>
+          <div class="bq">Define Nick's Class (NC). / Differentiate functional vs data parallelization. / List challenges in task-to-processor assignment.</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Understand</div>
+          <div class="bq">Explain the NC ⊆ P hierarchy &amp; P-Complete difficulty. / Compare static vs dynamic load balancing.</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Apply / Analyze</div>
+          <div class="bq">Analyze exploratory vs speculative parallelization with examples.</div></div></div>
+        <div class="brow"><div class="bmark m10">10</div><div class="bcontent"><div class="blevel">Evaluate / Create</div>
+          <div class="bq"><b>Model 10-marker:</b> Define NC vs P-Complete, the five parallelization types with examples, and evaluate static vs dynamic load balancing for heterogeneous distributed graph algorithms (justify dynamic over static for irregular graphs).</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== T8 SYLLABUS ONLY ===== -->
+  <section class="topic u1" id="t8">
+    <header>
+      <div class="tnum">8</div>
+      <h3>MapReduce &amp; Spark</h3>
+      <span class="flag syl">Syllabus-only · verify PPT</span>
+    </header>
+    <div class="tbody">
+      <div class="focus"><span>⚑</span><div>This topic is in your syllabus line but wasn't in the teaching transcript. Essentials below reflect standard course scope — <b>confirm depth against your PPTs</b> before relying on it.</div></div>
+
+      <h4 class="blk">Concept</h4>
+      <p class="body"><b>MapReduce</b> is a programming model for processing huge datasets across a distributed cluster in two phases. <b>Spark</b> is a faster successor that keeps data in memory.</p>
+
+      <div class="def">
+        <div class="dt">MapReduce — two phases</div>
+        <div class="dd"><b>Map</b>: each node processes an input split → emits intermediate <code>(key, value)</code> pairs. <b>Shuffle &amp; Sort</b>: group all values by key. <b>Reduce</b>: aggregate values per key → final output. Canonical example: <b>word count</b>.</div>
+      </div>
+      <div class="def">
+        <div class="dt">Spark &amp; RDD</div>
+        <div class="dd"><b>RDD</b> (Resilient Distributed Dataset) = immutable, partitioned, fault-tolerant in-memory collection rebuilt via lineage. <b>Transformations</b> (map, filter — lazy) vs <b>Actions</b> (collect, count — trigger execution). In-memory caching makes Spark much faster than disk-based MapReduce for iterative jobs.</div>
+      </div>
+
+      <div class="keybar"><div class="kk">≈</div><div class="kv"><b>Why Spark &gt; MapReduce:</b> MapReduce writes intermediate results to disk between every stage; Spark keeps them in memory (RDDs) → far better for iterative ML / graph workloads.</div></div>
+
+      <div class="bloom">
+        <div class="brow"><div class="bmark m3">3</div><div class="bcontent"><div class="blevel">Remember</div>
+          <div class="bq">Define MapReduce. / What is an RDD? / Name the phases: Map, Shuffle/Sort, Reduce.</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Understand</div>
+          <div class="bq">Explain MapReduce with the word-count example. / Transformations vs actions in Spark. / Why is Spark faster than MapReduce?</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Apply / Analyze</div>
+          <div class="bq">Trace the key–value flow of word-count through Map→Shuffle→Reduce. / Analyze fault tolerance via RDD lineage.</div></div></div>
+        <div class="brow"><div class="bmark m10">10</div><div class="bcontent"><div class="blevel">Evaluate / Create</div>
+          <div class="bq"><b>Likely 10-marker:</b> Explain the full MapReduce model with a worked example and compare it against Spark's in-memory RDD model — architecture, execution, fault tolerance, and suitability.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ SUB-UNIT 2 ============================ -->
+  <div class="unit-band u2">
+    <div class="k">Sub-Unit 2 · 25 marks</div>
+    <h2>Parallel Computing Architecture</h2>
+    <p>Shared memory paradigm &amp; hierarchy · cache coherence &amp; MSI · memory consistency models · shared memory vs message passing · routing &amp; Kafka</p>
+  </div>
+
+  <!-- ===== T9 ===== -->
+  <section class="topic u2" id="t9">
+    <header>
+      <div class="tnum">1</div>
+      <h3>Shared Memory Paradigm &amp; Memory Hierarchy</h3>
+      <span class="flag high">High-yield · 10</span>
+    </header>
+    <div class="tbody">
+      <h4 class="blk">Concept</h4>
+      <p class="body">All cores share one global address space; caches sit next to each core to avoid slow DRAM trips. Three design axes: <b>core arrangement</b>, <b>cache mapping</b>, <b>write policy</b>.</p>
+
+      <div class="tbl"><table>
+        <thead><tr><th>Paradigm</th><th>Structure</th><th>Memory</th></tr></thead>
+        <tbody>
+          <tr><td><b>Classic Multicore</b></td><td>Identical cores, private L1/L2, shared L3</td><td>UMA (uniform)</td></tr>
+          <tr><td><b>Multi-Socket (NUMA)</b></td><td>Multiple sockets, local + remote nodes via QPI/HT</td><td>Non-uniform</td></tr>
+          <tr><td><b>Asymmetric (AMC)</b></td><td>Fast + simple cores, DVFS</td><td>Amdahl-optimized</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="def">
+        <div class="dt">Locality</div>
+        <div class="dd"><b>Spatial locality</b> — nearby addresses accessed soon (array traversal). <b>Temporal locality</b> — same address re-accessed soon (loop variable).</div>
+      </div>
+
+      <h4 class="blk">Cache mapping</h4>
+      <div class="tbl"><table>
+        <thead><tr><th>Scheme</th><th>Placement</th><th>HW cost</th><th>Thrashing</th></tr></thead>
+        <tbody>
+          <tr><td>Direct-mapped</td><td>Exactly 1 fixed line</td><td>Low</td><td>High</td></tr>
+          <tr><td>Set-associative</td><td>Any line within a set</td><td>Moderate</td><td>Low–moderate</td></tr>
+          <tr><td>Fully associative</td><td>Any line (parallel search)</td><td>High</td><td>Lowest</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="def">
+        <div class="dt">Write policies + Dirty Bit</div>
+        <div class="dd"><b>Write-Through</b> — write cache <i>and</i> memory every time; memory always current but high traffic (mitigated by a <b>write buffer</b>). <b>Write-Back</b> — write cache only, set <b>Dirty Bit = 1</b>; memory updated only on eviction. Dirty=0 clean, Dirty=1 modified.</div>
+      </div>
+
+      <div class="keybar"><div class="kk">⚠</div><div class="kv"><b>AMC &amp; Amdahl's Law:</b> speedup is capped by the serial fraction — so AMC runs serial code on fast complex cores and parallel code on simple efficient cores. Write-back's stale-until-eviction memory is the root of the <b>cache coherence problem</b> (next topic).</div></div>
+
+      <div class="bloom">
+        <div class="brow"><div class="bmark m3">3</div><div class="bcontent"><div class="blevel">Remember</div>
+          <div class="bq">Define spatial &amp; temporal locality. / What is a dirty bit? / List the 3 shared-memory paradigms. / UMA vs NUMA latency.</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Understand</div>
+          <div class="bq">How does AMC address Amdahl's Law? / Compare direct-mapped / set-associative / fully associative. / Role of the write buffer.</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Apply / Analyze</div>
+          <div class="bq">Analyze latency/data transfer in multi-socket NUMA. / Compare write-through vs write-back under multi-core contention.</div></div></div>
+        <div class="brow"><div class="bmark m10">10</div><div class="bcontent"><div class="blevel">Evaluate / Create</div>
+          <div class="bq"><b>Model 10-marker:</b> Compare Classic/NUMA/AMC with diagrams, evaluate cache mapping schemes and write-through vs write-back to design an optimal HPC node.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== T10 ===== -->
+  <section class="topic u2" id="t10">
+    <header>
+      <div class="tnum">2</div>
+      <h3>Cache Coherence &amp; MSI Snooping Protocol</h3>
+      <span class="flag high">High-yield · 10</span>
+    </header>
+    <div class="tbody">
+      <h4 class="blk">Concept</h4>
+      <p class="body">Each core caches shared variable X privately. If core A modifies X, core B's copy is stale — the <b>cache coherence problem</b>. Fixed in hardware: cache controllers <b>snoop</b> the shared bus and invalidate/update copies on every write.</p>
+
+      <div class="def">
+        <div class="dt">Coherence — definition</div>
+        <div class="dd">A memory system is <b>coherent</b> if any read to address X returns the most recent value written to X by <i>any</i> processor.</div>
+      </div>
+
+      <div class="def">
+        <div class="dt">Three coherence conditions</div>
+        <div class="dd"><b>Program Order</b> — P's read after P's own write (no intervening writes) returns P's value. <b>Write Propagation</b> — a write becomes visible to other processors' later reads. <b>Write Serialization</b> — all processors observe writes to X in the same global order.</div>
+      </div>
+
+      <div class="keybar"><div class="kk">⚑</div><div class="kv"><b>Migration</b> = move private data to local cache (cut-paste). <b>Replication</b> = copy shared data to many caches (copy-paste) — cuts read latency but is the <b>root cause</b> of coherence problems.</div></div>
+
+      <h4 class="blk">Invalidate vs Update</h4>
+      <ul class="clean">
+        <li><b>Write-Invalidate</b> — broadcast one invalidation signal → other copies marked Invalid; writer gains exclusive access, later writes need no bus traffic. <b>Low bandwidth · most used.</b></li>
+        <li><b>Write-Update</b> — broadcast every new data word to all caches live. <b>High bandwidth · rarely used.</b></li>
+      </ul>
+
+      <div class="def">
+        <div class="dt">MSI — three states</div>
+        <div class="dd"><b>Modified (M)</b> — modified, exclusive, memory is stale/dirty. <b>Shared (S)</b> — clean, read-only, may exist in many caches. <b>Invalid (I)</b> — outdated or absent.</div>
+      </div>
+
+      <pre class="ascii">        CPU Read / BusRd            CPU Write / BusRdX
+   (I) ───────────────────► (S) ───────────────────► (M)
+    ▲                        │  CPU Write/Invalidate   │
+    │  Bus Write/Invalidate  │◄────────────────────────┘
+    └────────────────────────┘   Bus Read → write-back → S
+                                 Bus Write → write-back → I</pre>
+
+      <div class="worked">
+        <div class="wh">Execution trace · P1,P2 on X (init X=0)</div>
+        <div class="wb">
+          <div class="tbl" style="margin:0"><table>
+            <thead><tr><th>Step</th><th>Action</th><th>Bus</th><th>P1</th><th>P2</th><th>Mem X</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>P1 reads X</td><td>BusRd</td><td>S</td><td>I</td><td>0 clean</td></tr>
+              <tr><td>2</td><td>P2 reads X</td><td>BusRd</td><td>S</td><td>S</td><td>0 clean</td></tr>
+              <tr><td>3</td><td>P1 writes 100</td><td>BusRdX/Inval</td><td><b>M</b></td><td>I</td><td>0 stale</td></tr>
+              <tr><td>4</td><td>P2 reads X</td><td>BusRd</td><td>S*</td><td>S</td><td>100 updated</td></tr>
+            </tbody>
+          </table></div>
+          <div class="wr">*Step 4: P1 snoops the BusRd, halts DRAM, write-backs X=100 to supply the value, and drops M→S.</div>
+        </div>
+      </div>
+
+      <div class="def">
+        <div class="dt">Extensions</div>
+        <div class="dd"><b>MESI</b> adds <b>Exclusive (E)</b> — clean + private → write without a bus broadcast. <b>MOESI</b> adds <b>Owned (O)</b> — dirty + shared → cache-to-cache transfer without writing back first.</div>
+      </div>
+
+      <div class="bloom">
+        <div class="brow"><div class="bmark m3">3</div><div class="bcontent"><div class="blevel">Remember</div>
+          <div class="bq">Define cache coherence. / State the 3 MSI states. / Invalidate vs Update.</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Understand</div>
+          <div class="bq">Explain the 3 coherence conditions. / Why is invalidate preferred over update? / Snooping vs directory-based protocols.</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Apply / Analyze</div>
+          <div class="bq">Trace MSI states for a CPU-op sequence with bus signals + memory updates. / Analyze atomicity/bus-holding race conditions.</div></div></div>
+        <div class="brow"><div class="bmark m10">10</div><div class="bcontent"><div class="blevel">Evaluate / Create</div>
+          <div class="bq"><b>Model 10-marker:</b> State the 3 conditions, compare invalidate vs update, detail the MSI FSM with diagram, trace an execution, and evaluate MESI/MOESI extensions.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== T11 ===== -->
+  <section class="topic u2" id="t11">
+    <header>
+      <div class="tnum">3</div>
+      <h3>Memory Consistency Models</h3>
+      <span class="flag high">High-yield · 10</span>
+    </header>
+    <div class="tbody">
+      <h4 class="blk">Concept</h4>
+      <p class="body">Coherence governs <i>one</i> address; <b>consistency</b> governs the <b>ordering &amp; visibility of reads/writes across multiple addresses</b>. HW optimizations (write buffers, out-of-order, speculation) reorder memory ops for speed — the consistency model is the contract specifying what a read may legally return.</p>
+
+      <div class="def">
+        <div class="dt">Coherence vs Consistency</div>
+        <div class="dd"><b>Coherence</b> — uniform view of a single location X. <b>Consistency</b> — legal global ordering of operations across many locations (X, Y, Z).</div>
+      </div>
+
+      <div class="def">
+        <div class="dt">Sequential Consistency (Lamport)</div>
+        <div class="dd">Result of any execution = as if all processors' operations ran in <b>some single global sequential order</b>, with each processor's ops appearing in that order <b>in its own program order</b>.</div>
+      </div>
+
+      <h4 class="blk">Canonical 2-processor example (X=0, Y=0)</h4>
+      <pre class="ascii">  P1:  (1) Write X=1     P2:  (3) Write Y=1
+       (2) Read  Y            (4) Read  X
+
+  Under SC → forbidden result:  (X=0, Y=0)
+  Under Relaxed → (X=0, Y=0) is possible (write buffers)</pre>
+      <p class="body"><b>Why SC forbids (0,0):</b> program order forces P1's Write X before its Read Y; if Read Y returns 0 then Write Y hasn't happened, so Write X already has → P2's Read X must return 1. At least one processor must read 1.</p>
+
+      <div class="def">
+        <div class="dt">Relaxed models</div>
+        <div class="dd">Relax program-order pairs for speed: <b>TSO</b> (x86) relaxes W→R; <b>PSO</b> relaxes W→R, W→W; <b>Weak Ordering / Release Consistency</b> relaxes all. <b>Memory fences/barriers</b> flush buffers and restore ordering where needed.</div>
+      </div>
+
+      <div class="keybar"><div class="kk">⟂</div><div class="kv"><b>Fence:</b> forces the processor to flush write buffers and stall later reads until preceding ops complete globally — restoring sequential consistency at chosen points.</div></div>
+
+      <div class="tbl"><table>
+        <thead><tr><th>Feature</th><th>Sequential Consistency</th><th>Relaxed</th></tr></thead>
+        <tbody>
+          <tr><td>Program order</td><td>Strictly enforced</td><td>Relaxed for independent ops</td></tr>
+          <tr><td>(0,0) result</td><td>Forbidden</td><td>Allowed (unless fenced)</td></tr>
+          <tr><td>Performance</td><td>Lower (stalls)</td><td>Higher (buffers, OoO)</td></tr>
+          <tr><td>Programming</td><td>Intuitive</td><td>Harder (manual fences)</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="bloom">
+        <div class="brow"><div class="bmark m3">3</div><div class="bcontent"><div class="blevel">Remember</div>
+          <div class="bq">Define memory consistency. / Contrast coherence vs consistency. / Define program order.</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Understand</div>
+          <div class="bq">Explain Lamport's SC. / Explain the 2-processor flag example. / Why do relaxed models improve performance?</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Apply / Analyze</div>
+          <div class="bq">Analyze valid SC interleavings + prove (0,0) invalid. / How do write buffers cause reordering &amp; how do fences fix it?</div></div></div>
+        <div class="brow"><div class="bmark m10">10</div><div class="bcontent"><div class="blevel">Evaluate / Create</div>
+          <div class="bq"><b>Model 10-marker:</b> Contrast coherence vs consistency, define SC with Lamport's conditions, demonstrate valid/invalid interleavings of the 2-processor example, and evaluate relaxed models (TSO/PSO/WO) + memory barriers.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== T12 ===== -->
+  <section class="topic u2" id="t12">
+    <header>
+      <div class="tnum">4</div>
+      <h3>Shared Memory vs Message Passing — Emulation &amp; Primitives</h3>
+      <span class="flag high">High-yield · 10</span>
+    </header>
+    <div class="tbody">
+      <h4 class="blk">Concept</h4>
+      <p class="body">Two communication models: <b>shared memory</b> (write→read a shared location) vs <b>message passing</b> (explicit <code class="inl">Send()/Receive()</code> across private spaces). Either can emulate the other in software.</p>
+
+      <div class="def">
+        <div class="dt">Dual emulation</div>
+        <div class="dd"><b>Shared mem → message passing:</b> partition memory into <b>mailboxes</b> per ordered pair (Pi→Pj); Send = write to mailbox, Receive = read, guarded by flags. <b>Message passing → shared mem:</b> each variable gets an <b>owner process</b>; Write = update message, Read = query message → <b>high network latency</b>.</div>
+      </div>
+
+      <h4 class="blk">Primitives — two independent axes</h4>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>Synchronous</th><th>Asynchronous</th></tr></thead>
+        <tbody>
+          <tr><td><b>Blocking</b></td><td>Sender blocks until receiver gets data + acks</td><td>Sender blocks until data copied to kernel buffer</td></tr>
+          <tr><td><b>Non-blocking</b></td><td>Returns handle immediately; poll until ack</td><td>Returns handle immediately; poll until buffer safe to reuse</td></tr>
+        </tbody>
+      </table></div>
+      <div class="def">
+        <div class="dt">Key primitive definitions</div>
+        <div class="dd"><b>Blocking</b> — control returns only after the op completes. <b>Non-blocking</b> — returns immediately with a handle to poll/Wait(). <b>Synchronous</b> — requires sender–receiver handshake. <b>Asynchronous</b> — returns once data leaves the user buffer.</div>
+      </div>
+
+      <div class="def">
+        <div class="dt">Execution models &amp; Synchronizer</div>
+        <div class="dd"><b>Synchronous execution</b> — bounded clock drift, bounded message delay, bounded step time. <b>Asynchronous</b> — no clock bounds, finite-but-unbounded delays. A <b>Synchronizer</b> is middleware that runs a synchronous algorithm on asynchronous hardware.</div>
+      </div>
+
+      <div class="tbl"><table>
+        <thead><tr><th>Aspect</th><th>Shared Memory</th><th>Message Passing</th></tr></thead>
+        <tbody>
+          <tr><td>Address space</td><td>Global unified</td><td>Disjoint private</td></tr>
+          <tr><td>Comm.</td><td>Implicit shared vars</td><td>Explicit Send/Receive</td></tr>
+          <tr><td>Sync</td><td>Locks, semaphores, monitors</td><td>Acks, barriers</td></tr>
+          <tr><td>Fit</td><td>Multicore, SMPs</td><td>Clusters, NOWs</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="bloom">
+        <div class="brow"><div class="bmark m3">3</div><div class="bcontent"><div class="blevel">Remember</div>
+          <div class="bq">Define blocking &amp; non-blocking. / Synchronous vs asynchronous send. / What is a synchronizer?</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Understand</div>
+          <div class="bq">How does shared memory emulate message passing? / How does message passing emulate shared memory (and why is it costly)? / Sync vs async execution models.</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Apply / Analyze</div>
+          <div class="bq">Analyze the 4 Send variations (blocking/non-blocking × sync/async) with buffer behavior.</div></div></div>
+        <div class="brow"><div class="bmark m10">10</div><div class="bcontent"><div class="blevel">Evaluate / Create</div>
+          <div class="bq"><b>Model 10-marker:</b> Compare both paradigms, explain dual emulation (mailboxes ↔ owner processes), detail all primitive combinations with buffer mechanisms, and evaluate synchronous vs asynchronous execution.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== T13 SYLLABUS ONLY ===== -->
+  <section class="topic u2" id="t13">
+    <header>
+      <div class="tnum">5</div>
+      <h3>Routing &amp; Kafka</h3>
+      <span class="flag syl">Syllabus-only · verify PPT</span>
+    </header>
+    <div class="tbody">
+      <div class="focus"><span>⚑</span><div>In your syllabus (Routing under Message-Passing Architecture; Kafka under Stream Processing) but not in the transcript. Essentials below are standard scope — <b>confirm depth against your PPTs</b>.</div></div>
+
+      <h4 class="blk">Routing</h4>
+      <div class="def">
+        <div class="dt">Routing basics</div>
+        <div class="dd"><b>Routing</b> decides the path a message takes through the interconnection network. <b>Deterministic</b> (e.g. dimension-order / XY routing — always same path for a src-dst pair) vs <b>Adaptive</b> (path chosen at runtime by congestion). Key concern: <b>deadlock</b> — cyclic channel dependencies; avoided with virtual channels or turn restrictions.</dd>
+      </div>
+      <div class="keybar"><div class="kk">↳</div><div class="kv"><b>Ties to Topic 5:</b> routing works over the same topologies (mesh/hypercube) and switching strategies (store-and-forward, wormhole) you already studied.</div></div>
+
+      <h4 class="blk">Kafka</h4>
+      <div class="def">
+        <div class="dt">Apache Kafka</div>
+        <div class="dd">Distributed <b>publish–subscribe</b> streaming platform. <b>Producers</b> publish records to <b>topics</b>, split into <b>partitions</b> for parallelism; <b>consumers</b> (in consumer groups) subscribe and read. <b>Brokers</b> store partitions; ordering is guaranteed <i>within</i> a partition. Enables high-throughput, fault-tolerant, real-time stream processing.</div>
+      </div>
+
+      <div class="bloom">
+        <div class="brow"><div class="bmark m3">3</div><div class="bcontent"><div class="blevel">Remember</div>
+          <div class="bq">Define routing. / Deterministic vs adaptive routing. / Define Kafka topic, partition, producer, consumer.</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Understand</div>
+          <div class="bq">Explain deadlock in routing &amp; how it's avoided. / Explain Kafka's pub-sub model and how partitions give parallelism.</div></div></div>
+        <div class="brow"><div class="bmark m6">6</div><div class="bcontent"><div class="blevel">Apply / Analyze</div>
+          <div class="bq">Analyze XY routing on a mesh for a given src→dst. / Analyze how Kafka guarantees ordering and fault tolerance.</div></div></div>
+        <div class="brow"><div class="bmark m10">10</div><div class="bcontent"><div class="blevel">Evaluate / Create</div>
+          <div class="bq"><b>Possible 10-marker:</b> Design a real-time streaming pipeline with Kafka and justify partition/consumer-group choices — or evaluate routing strategies for a given topology under congestion.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="end">
+    23Z701 · Parallel &amp; Distributed Systems · CAT-1 revision · Ch 1 (8 topics) + Ch 2 (5 topics)<br>
+    Built from your teaching transcript + syllabus. Verify syllabus-only topics (8, 13) against your PPTs.
+  </footer>
+</main>
+</div>
+
+<script>
+  const links=[...document.querySelectorAll('nav ol li a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const rail=document.querySelector('#rail i');
+
+  function onScroll(){
+    // progress
+    const h=document.documentElement;
+    const p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+    rail.style.width=(p*100)+'%';
+    // active section
+    let idx=0;
+    secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top<160) idx=i; });
+    links.forEach(l=>l.classList.remove('active'));
+    if(links[idx]) links[idx].classList.add('active');
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+</script>
+</body>
+</html>
